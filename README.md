@@ -10,21 +10,22 @@ payee in that same transaction. If last call passes without reaching the
 target, anyone can trigger refunds and every contributor gets their money
 back in full. The creator can cancel a round only while it is still empty.
 
-This is an **assurance contract**: open contributions from anyone, one
-threshold, one deadline, all-or-nothing. It is not a rotating savings
-circle (no fixed per-member share, no rotation, no bidding) and not an
-escrow tab (no fixed participants, no 1-to-1 hold). There is no partial
-payout mode and no operator custody: between contribution and settlement
-the GNOT sits in the realm, governed only by the rules of the round.
+This is an assurance contract: open contributions from anyone, one
+threshold, one deadline, all or nothing. A savings circle rotates
+payouts among members paying fixed shares, and a tab sits between two
+parties. A RoundPot round pays one named payee if the pot reaches its
+target in time, and refunds everyone if it misses. Between
+contribution and settlement the GNOT sits in the realm, and the
+contract has no call that lets an operator move it.
 
-- **Site and simulator:** https://dogsme.github.io/roundpot/
-- **Realm:** `gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot`
-- **Network:** Gno.land Onyx testnet, chain `onyx-1`
-- **Deployment status:** live on Onyx testnet at block height 1,787,218.
+- Site and simulator: https://dogsme.github.io/roundpot/
+- Realm: `gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot`
+- Network: Gno.land Onyx testnet, chain `onyx-1`
+- Deployment status: live on Onyx testnet at block height 1,787,218.
   Deploy transaction: `ad6b1abb0860621e0e0029b789ebffdb8abd263ce03f9f07a0dd1f834d603c38`
-- **Demo round:** round 0, "First round on the house", open at 2 of 5 GNOT
+- Demo round: round 0, "First round on the house", open at 2 of 5 GNOT
   raised, realm balance 2 GNOT
-- **Browse:** https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot
+- Browse: https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot
 
 ## How a round settles
 
@@ -61,8 +62,8 @@ cannot inflate the cost of viewing the page.
 ## Try it
 
 The [site](https://dogsme.github.io/roundpot/) includes a browser
-simulator that runs the identical state machine and validation as the
-realm, with play balances. It moves no real funds.
+simulator that runs the same validation and transitions as the realm,
+with play balances. It moves no real funds.
 
 To call the realm with `gnokey`:
 
@@ -128,14 +129,15 @@ creator. The realm balance returns to zero after each settlement.
 
 ## Roadmap
 
-- **Now:** threshold rounds on Onyx testnet, gnoweb pages, browser simulator.
-- **Next:** wallet-native chipping in from the app page, shareable round
+- Now: threshold rounds on Onyx testnet, gnoweb pages, browser simulator.
+- Next: wallet-native chipping in from the app page, shareable round
   links with live progress, contribution history from chain state.
-- **Later:** embeddable pot widget, recurring rounds, mainnet deployment
+- Later: embeddable pot widget, recurring rounds, mainnet deployment
   when Gno.land mainnet is ready.
 
-What will not change: no partial payouts, no operator custody, no cancel
-once money is in.
+The settlement rules stay fixed as features are added: payouts stay
+all or nothing, the realm holds open pots, and cancel stays limited
+to empty rounds.
 
 ## License
 

@@ -37,5 +37,5 @@
   <ellipse cx="792" cy="471" rx="27" ry="8" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="7 7"/>
   <rect x="884" y="452" width="34" height="68" rx="7" fill="#f6ead2" stroke="#2a1c10" stroke-width="4"/>
   <path d="M901 404c13 17 13 28 0 37-13-9-13-20 0-37z" fill="#e9a13b" stroke="#9c620f" stroke-width="3"/>
-  <text x="600" y="612" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="23" fill="#b9c9b4">live on Onyx testnet · assurance contracts on Gno.land</text>
+  <text x="600" y="612" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="23" fill="#b9c9b4">live on Onyx testnet · an assurance contract on Gno.land</text>
 </svg>

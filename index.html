@@ -9,11 +9,15 @@
 <meta property="og:title" content="RoundPot. Chip in for a round.">
 <meta property="og:description" content="A threshold pot with a last-call deadline. Hit the target and the pot pays out. Miss it and everyone is refunded. Live on Onyx testnet.">
 <meta property="og:url" content="https://dogsme.github.io/roundpot/">
-<meta property="og:image" content="https://dogsme.github.io/roundpot/og.svg">
+<meta property="og:image" content="https://dogsme.github.io/roundpot/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://dogsme.github.io/roundpot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RoundPot. Chip in for a round.">
 <meta name="twitter:description" content="Chip in GNOT. Hit the target before last call, or everyone gets refunded.">
-<meta name="twitter:image" content="https://dogsme.github.io/roundpot/og.svg">
+<meta name="twitter:image" content="https://dogsme.github.io/roundpot/og.png">
 <meta name="theme-color" content="#17402e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317402e'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23e9a13b' stroke-width='2' stroke-dasharray='4 5'/%3E%3Cpath d='M16 30h32c0 10-7 17-16 17S16 40 16 30z' fill='%233b2416'/%3E%3Cellipse cx='32' cy='30' rx='16' ry='4.5' fill='%23e9a13b'/%3E%3Ccircle cx='25' cy='27' r='4' fill='%23f6c453' stroke='%23b97a1e'/%3E%3Ccircle cx='34' cy='25' r='4.5' fill='%23f6c453' stroke='%23b97a1e'/%3E%3Ccircle cx='41' cy='28' r='3.5' fill='%23f6c453' stroke='%23b97a1e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,16 +281,16 @@ header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .hero h1{font-size:clamp(40px,7.6vw,92px);text-wrap:balance;max-width:12.5em;margin-left:auto;margin-right:auto}
 .hero .lede{margin-left:auto;margin-right:auto;max-width:38em}
 .hero-note{max-width:44em;margin-left:auto;margin-right:auto}
-.realm-pill{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;max-width:100%;margin-top:22px;padding:9px 14px;border:1.5px solid rgba(251,246,233,.35);border-radius:999px;background:rgba(16,46,33,.55);font-family:var(--mono);font-size:13px;color:#c4d6bd;position:relative;z-index:5}
-.realm-pill a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.realm-pill button{font:inherit;font-size:12px;cursor:pointer;background:var(--amber);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 11px}
+.realm-pill{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;max-width:100%;margin-top:22px;padding:9px 14px;border:1.5px solid rgba(251,246,233,.35);border-radius:28px;background:rgba(16,46,33,.55);font-family:var(--mono);font-size:13px;color:#c4d6bd;position:relative;z-index:5}
+.realm-pill a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.realm-pill button{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--amber);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;min-height:44px}
 .realm-pill button:hover{background:var(--cream)}
 .stage{position:relative;max-width:1020px;margin:48px auto 0;min-height:590px;text-align:left}
 .tabletop{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(980px,100%);
   height:330px;border-radius:50%;background:var(--felt2);border:26px solid var(--wood2);
   box-shadow:0 22px 0 rgba(0,0,0,.28),inset 0 0 0 3px rgba(251,246,233,.18)}
 .tabletop:after{content:"";position:absolute;inset:34px 70px;border-radius:50%;border:2.5px dashed rgba(251,246,233,.35)}
-.stage .table-scene{position:absolute;left:37%;top:6px;transform:translateX(-50%);width:min(500px,54%);z-index:2}
+.stage .table-scene{position:absolute;left:34%;top:6px;transform:translateX(-50%);width:min(460px,45%);z-index:2}
 .stage .board{position:absolute;right:0;bottom:40px;width:360px;z-index:4}
 .seat-cta{position:absolute;left:0;bottom:64px;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .seat-cta .btn{font-size:16.5px;padding:15px 26px}
@@ -408,6 +412,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
 @media(prefers-reduced-motion:reduce){.flame{animation:none}}
 
 </style>
+<noscript><style>.page{display:none}.page#page-home{display:block}</style></noscript>
 </head>
 <body>
 <header>
@@ -435,7 +440,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
       <div>
         <p class="eyebrow">tonight at the table...</p>
         <h1>Chip in for a round. <span class="hl">Hit the target<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q60 3 110 8 T197 6" fill="none" stroke="#f6c453" stroke-width="5" stroke-linecap="round"/></svg></span>, or everyone gets refunded.</h1>
-        <p class="lede">RoundPot is a threshold pot with a last-call deadline, dealt on Gno.land. Anyone opens a round with a target and a payee. Anyone chips in GNOT. The moment the pot fills, it pays out in full. If last call passes first, every contributor gets their money back.</p>
+        <p class="lede">RoundPot is a threshold pot with a last-call deadline, built on Gno.land. Anyone opens a round with a target and a payee, and anyone can chip in GNOT. The moment the pot fills, it pays out in full. If last call passes first, every contributor gets their money back.</p>
         <p class="realm-pill"><span>Live on Onyx testnet</span><span aria-hidden="true">·</span><a href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener" title="gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot">realm g17p6…q42z4rv/roundpot</a><button type="button" data-copy-text="gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot">Copy realm</button></p>
       </div>
 
@@ -444,9 +449,9 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
         <svg class="lantern l" width="54" height="120" viewBox="0 0 54 120" aria-hidden="true"><line x1="27" y1="0" x2="27" y2="34" stroke="#c9a86a" stroke-width="3"/><rect x="10" y="34" width="34" height="52" rx="9" fill="#3b2416" stroke="#2a1c10" stroke-width="3"/><rect x="17" y="42" width="20" height="36" rx="6" fill="#f6c453"/><path class="flame" d="M27 50c6 8 6 13 0 17-6-4-6-9 0-17z" fill="#e9a13b"/><rect x="16" y="86" width="22" height="7" rx="3" fill="#54341d"/></svg>
         <svg class="lantern r" width="54" height="120" viewBox="0 0 54 120" aria-hidden="true"><line x1="27" y1="0" x2="27" y2="34" stroke="#c9a86a" stroke-width="3"/><rect x="10" y="34" width="34" height="52" rx="9" fill="#3b2416" stroke="#2a1c10" stroke-width="3"/><rect x="17" y="42" width="20" height="36" rx="6" fill="#f6c453"/><path class="flame" d="M27 50c6 8 6 13 0 17-6-4-6-9 0-17z" fill="#e9a13b"/><rect x="16" y="86" width="22" height="7" rx="3" fill="#54341d"/></svg>
         <div class="seat-cta">
-          <a class="btn amber" href="#/app">Take a seat: try the simulator</a>
+          <a class="btn amber" href="#/app">Open the simulator</a>
           <a class="btn cream" href="#/how">How it works</a>
-          <span class="chalk-note">no house cut. no one holds the pot.</span>
+          <span class="chalk-note">no house cut. the realm holds it until it settles.</span>
         </div>
         <svg class="table-scene" viewBox="0 0 460 150" role="img" aria-label="A game table with a pot of coins in the middle, playing cards, chip stacks and a candle">
           <ellipse cx="230" cy="122" rx="215" ry="24" fill="#102e21"/>
@@ -497,7 +502,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
               <button class="btn amber" id="hero-chip">Chip in 1 GNOT</button>
               <button class="btn cream" id="hero-reset">Reset</button>
             </div>
-            <p class="hero-note">Live example. The same flow runs in the simulator and on chain.</p>
+            <p class="hero-note">Play example, no wallet needed. The full flow runs in the simulator, and the same rules run on chain.</p>
           </div>
         </div>
       </div>
@@ -515,7 +520,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
         <div class="menu-grid">
           <div>
             <h3>The live pot</h3>
-            <p>Demo round 0, "First round on the house", is open on Onyx testnet right now. Realm balance 2 GNOT, deployed at block height 1,787,218.</p>
+            <p>Demo round 0, "First round on the house", is on Onyx testnet with 2 GNOT in the pot. The realm was deployed at block height 1,787,218.</p>
             <div class="live-pot-num">2 <span>of 5 GNOT raised</span></div>
             <div class="chipbar" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <a class="btn amber" href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener">View the live realm</a>
@@ -536,20 +541,20 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
   <section class="fan-section">
     <div class="wrap">
       <p class="kicker">house rules, three cards</p>
-      <h2>All or nothing, <span class="hand">by construction</span></h2>
-      <p class="sub">A round either reaches its target before last call and pays the payee in the same transaction, or it does not, and every contribution goes back. There is no partial payout and no one holding the pot in between.</p>
+      <h2>All or nothing</h2>
+      <p class="sub">A round either reaches its target before last call and pays the payee in the same transaction, or it does not, and every contribution goes back. The realm holds contributions until the round pays out or refunds.</p>
       <div class="fan">
         <div class="card playing">
           <div class="corner red">A<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.5 2 8.2 2 5 4.4 3 7.2 3c2 0 3.9 1.2 4.8 3 .9-1.8 2.8-3 4.8-3C19.6 3 22 5 22 8.2c0 3.3-3 6.8-10 12.8z" fill="#b3402e"/></svg></div>
           <div class="step-n">first, open a round</div>
           <h3>Set the pot</h3>
-          <p>Set a title, a target in GNOT, a duration, and the payee who receives the pot. The round is open the moment the call lands.</p>
+          <p>Set a title, a target in GNOT, a duration, and the payee who receives the pot. The round opens as soon as CreateRound succeeds.</p>
         </div>
         <div class="card playing">
           <div class="corner black">2<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 8 3 11 3 15a5 5 0 0 0 8 4c-.4 1.4-1.2 2.6-2.4 3h6.8c-1.2-.4-2-1.6-2.4-3a5 5 0 0 0 8-4c0-4-4-7-9-13z" fill="#2a1c10"/></svg></div>
           <div class="step-n">then, anyone chips in</div>
           <h3>Throw your chips in</h3>
-          <p>Open amounts from anyone. No fixed share, no member list, no rotation. Repeat contributions from the same address merge into one entry.</p>
+          <p>Chip in any amount. Repeat contributions from the same address merge into one entry.</p>
         </div>
         <div class="card playing">
           <div class="corner green">3<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 10-7 10L5 12z" fill="#1e4d38"/></svg></div>
@@ -564,10 +569,10 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
   <section>
     <div class="wrap">
       <p class="kicker">check the deck yourself</p>
-      <h2>Built to be checked</h2>
-      <p class="sub">The realm is small on purpose. Every rule below is enforced in the contract, covered by tests, and readable in one sitting.</p>
+      <h2>Four rules in the contract</h2>
+      <p class="sub">The realm is 349 lines of Gno, stdlib only. These four rules are in the contract and covered by tests.</p>
       <div class="offset-grid">
-        <div class="card"><h3>Payment proof, done properly</h3><p>Contributions are accepted only from direct user calls, and the amount is read from the send envelope that landed at the realm. The two checks together are the documented Gno pattern for verifying inbound coin payments.</p></div>
+        <div class="card"><h3>Payment checks</h3><p>The realm accepts contributions only from direct user calls. It reads the amount from the send envelope, the pattern the effective-gno guide gives for verifying inbound coin payments.</p></div>
         <div class="card"><h3>Cancel cannot trap funds</h3><p>The creator can cancel only while a round is still empty. Once anyone has chipped in, the only exits are payout at the target or refunds after last call.</p></div>
         <div class="card"><h3>Refund needs no permission</h3><p>After last call, anyone may call Refund. Contributors do not wait on the creator, the payee, or an operator to get their GNOT back.</p></div>
         <div class="card"><h3>Tested end to end</h3><p>Six unit tests plus an end-to-end filetest walk the full money flow: contribute, payout, refund, and cancel, with exact balances asserted at each step.</p></div>
@@ -586,18 +591,18 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
     <div class="wrap">
       <p class="eyebrow">pull up a chair</p>
       <h2>The RoundPot table</h2>
-      <p class="sub">The exact state machine of the realm, running in your browser. Same validation, same transitions, same balances.</p>
+      <p class="sub">Run the realm rules in your browser with play balances. The validation and transitions match the contract.</p>
     </div>
   </div>
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="sim-banner"><span class="hand">play money only:</span> <strong>this is a simulator.</strong> It moves no real funds and needs no wallet. Balances below are play money so you can run a round from creation to payout or refund. The on-chain realm enforces the identical rules with real GNOT.</div>
+      <div class="sim-banner"><span class="hand">play money only.</span> This simulator moves no real funds and needs no wallet. Alice, Bob, and Carol each start with 10 play GNOT, enough to run a round through payout or refund. On chain, the realm enforces the same rules with real GNOT.</div>
 
       <div class="app-grid">
         <div>
           <div class="card">
             <h3 style="margin-bottom:4px">Open a round</h3>
-            <p style="margin-bottom:6px">Mirrors <code>CreateRound(title, target, durationMinutes, payee)</code>.</p>
+            <p style="margin-bottom:6px">Same fields as <code>CreateRound(title, target, durationMinutes, payee)</code> on chain.</p>
             <label for="f-title">Title</label>
             <input id="f-title" value="Friday round" maxlength="80">
             <div class="hint">1 to 64 chars: letters, digits, spaces and . , ! ? &amp; - '</div>
@@ -623,8 +628,8 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
               <button class="btn amber" id="btn-create">Create round</button>
             </div>
             <div class="preset-row">
-              <button class="preset" id="preset-friday">Preset: Friday round, 2 GNOT</button>
-              <button class="preset" id="preset-quiet">Preset: Quiet night, 5 GNOT</button>
+              <button class="preset" id="preset-friday">Friday round preset, 2 GNOT</button>
+              <button class="preset" id="preset-quiet">Quiet night preset, 5 GNOT</button>
             </div>
           </div>
 
@@ -634,7 +639,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
             <div class="row mt-row">
               <button class="btn cream small" id="btn-reset">Reset simulator</button>
             </div>
-            <p class="hint">Each person starts with 10 GNOT. The realm holds contributions until payout or refund, exactly like the contract.</p>
+            <p class="hint">Each person starts with 10 GNOT. The realm holds contributions until payout or refund, as the contract does.</p>
           </div>
         </div>
 
@@ -643,7 +648,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
             <h3 id="action-title">No round selected</h3>
             <p id="action-sub">Create a round, or load a preset, then chip in.</p>
             <div id="action-body" style="display:none">
-              <label for="chip-who">Chip in as</label>
+              <label for="chip-who">Act as (chip in, refund, or cancel)</label>
               <div class="chip-row">
                 <select id="chip-who">
                   <option value="Alice">Alice</option>
@@ -676,7 +681,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
           <h3 class="subhead" style="margin-top:28px">Rounds on the table</h3>
           <div id="rounds"></div>
 
-          <h3 class="subhead" style="margin-top:28px">Chalk tally: event log</h3>
+          <h3 class="subhead" style="margin-top:28px">Event log</h3>
           <div class="log" id="log" aria-live="polite"></div>
         </div>
       </div>
@@ -690,16 +695,16 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
     <div class="wrap">
       <p class="kicker">house rules, in full</p>
       <h2>How RoundPot works</h2>
-      <p class="sub">RoundPot is an assurance contract. Contributions only become a payment if the group reaches the threshold in time. Otherwise the money never really left.</p>
+      <p class="sub">RoundPot is an assurance contract. Contributions become a payment only if the group reaches the threshold in time. Miss it, and each contribution goes back to whoever sent it.</p>
 
       <div class="grid3">
         <div class="card playing"><div class="corner red">A</div><div class="step-n">open</div><h3>A round is a pot with rules</h3><p>Title, target, deadline, payee. The creator picks all four at creation and cannot change them afterwards. The target is at least 1 GNOT and the duration at most 30 days.</p></div>
-        <div class="card playing"><div class="corner black">2</div><div class="step-n">chip in</div><h3>Open amounts, anyone</h3><p>Each contribution arrives with the call itself. There is no allowance to approve and no fixed share to meet. Chip in once or five times; your entries merge.</p></div>
+        <div class="card playing"><div class="corner black">2</div><div class="step-n">chip in</div><h3>Open amounts, anyone</h3><p>Each contribution arrives with the call itself. Coins travel with the Contribute call, so there is no allowance to approve first. Chip in once or five times and your entries merge.</p></div>
         <div class="card playing"><div class="corner green">3</div><div class="step-n">settle</div><h3>One transaction decides</h3><p>The contribution that crosses the target pays the whole pot to the payee in that same transaction. If last call passes below target, a single Refund call returns every contribution.</p></div>
       </div>
 
       <h2 style="margin-top:56px">The state machine</h2>
-      <p class="sub">Four states, three ways out of open, no way back. Every other call reverts with a specific reason.</p>
+      <p class="sub">A round starts open and ends paid, refunded, or cancelled. Calls that break a rule revert with the reason.</p>
       <div class="table-scroll"><table>
         <tr><th>From</th><th>Call</th><th>Condition</th><th>To</th><th>Money</th></tr>
         <tr><td><code>open</code></td><td><code>Contribute</code></td><td>Before last call, pot reaches target</td><td><code>paid</code></td><td>Whole pot to payee, immediately</td></tr>
@@ -708,16 +713,16 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
         <tr><td><code>open</code></td><td><code>Cancel</code></td><td>Creator only, zero contributions</td><td><code>cancelled</code></td><td>Nothing to move</td></tr>
       </table></div>
 
-      <h2 style="margin-top:56px">What RoundPot is not</h2>
+      <h2 style="margin-top:56px">How it differs from a tab or a savings circle</h2>
       <div class="grid2">
-        <div class="card"><h3>Not a rotating savings circle</h3><p>No fixed per-member share, no rotation order, no bidding for early payout. A round has one payee and one threshold, and then it is done.</p></div>
-        <div class="card"><h3>Not an escrow tab</h3><p>No fixed participants and no one-to-one hold between two parties. Anyone can chip in, and the pot answers to the threshold, not to a counterparty.</p></div>
-        <div class="card"><h3>Not a fundraiser with partial payout</h3><p>There is no keep-what-you-raise mode. Below target at last call means refunds, in full, to everyone. That guarantee is the product.</p></div>
-        <div class="card"><h3>Not custodial</h3><p>Between contribution and settlement the GNOT sits in the realm, governed only by the rules above. No operator can redirect, delay, or skim the pot.</p></div>
+        <div class="card"><h3>One payee, one threshold</h3><p>A savings circle rotates payouts among members who each pay a fixed share. A RoundPot round pays one named payee once the pot reaches its target, then it closes.</p></div>
+        <div class="card"><h3>Anyone can chip in</h3><p>A tab sits between two parties. A round is open to any contributor, and settlement depends on the target and the deadline.</p></div>
+        <div class="card"><h3>All or nothing at last call</h3><p>Below target when last call passes, every contributor is refunded in full. The payee receives nothing from a missed round.</p></div>
+        <div class="card"><h3>The realm holds the pot</h3><p>Between contribution and settlement the GNOT sits in the realm. The contract has no call that lets an operator redirect, delay, or skim it.</p></div>
       </div>
 
       <div class="callout" style="margin-top:36px">
-        <p><span class="hand">try the exact flow:</span> the simulator runs the same validation and transitions as the realm, including the failure cases: chipping in after last call, cancelling a round that already holds money, and refunding before the deadline. <a href="#/app">Open the simulator</a>.</p>
+        <p><span class="hand">try the failure cases.</span> The simulator runs the same validation and transitions as the realm, with play balances. Chip in after last call, cancel a round that already holds money, or refund before the deadline, and each call reverts with its reason. <a href="#/app">Open the simulator</a>.</p>
       </div>
     </div>
   </section>
@@ -761,7 +766,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
       </table></div>
 
       <h3 class="subhead">Call it with gnokey</h3>
-      <p class="sub" style="margin-bottom:16px">All state-changing calls must come directly from a user account. The realm checks the caller and the send envelope together, following the effective-gno guidance for verifying inbound coin payments.</p>
+      <p class="sub" style="margin-bottom:16px">All state-changing calls must come directly from a user account. The realm checks the caller and the send envelope together, the pattern in the effective-gno guide for verifying inbound coin payments.</p>
       <pre><span class="cm"># Open a round: 2 GNOT target, 60 minutes, payee is the barkeep</span>
 gnokey maketx call \
   -pkgpath "gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" \
@@ -789,7 +794,7 @@ gnokey maketx call \
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
   &lt;your-key&gt;</pre>
       <div class="row" style="margin-top:16px;max-width:440px">
-        <button class="btn ghost small" data-copy-text="gnokey maketx call -pkgpath gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot -func Contribute -args 0 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443">Copy Contribute command</button>
+        <button class="btn ghost small" data-copy-text="gnokey maketx call -pkgpath gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot -func Contribute -args 0 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 YOUR-KEY">Copy Contribute command</button>
       </div>
 
       <h3 class="subhead">Run it locally</h3>
@@ -814,16 +819,16 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
     <div class="wrap">
       <p class="kicker">what is on next</p>
       <h2>Roadmap</h2>
-      <p class="sub">RoundPot ships as one small realm first. Each next step keeps the all-or-nothing guarantee and adds reach around it, not exceptions inside it.</p>
+      <p class="sub">RoundPot starts as one small realm. Later steps add ways to reach a round while the settlement rules stay as they are.</p>
       <div class="road">
         <div class="card">
           <div class="tag">tonight: now</div>
           <h3 style="margin-top:8px">The core pot</h3>
           <ul>
             <li>Threshold rounds with last-call deadlines on Onyx testnet</li>
-            <li>Payout, refund, and empty-round cancel, fully tested</li>
+            <li>Payout, refund, and empty-round cancel, covered by 6 unit tests and a filetest</li>
             <li>gnoweb listing and round detail pages</li>
-            <li>Browser simulator with the identical state machine</li>
+            <li>Browser simulator with the same rules</li>
           </ul>
         </div>
         <div class="card">
@@ -838,7 +843,7 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
         </div>
         <div class="card">
           <div class="tag">later still</div>
-          <h3 style="margin-top:8px">Rounds everywhere</h3>
+          <h3 style="margin-top:8px">More ways to run a round</h3>
           <ul>
             <li>Embeddable pot widget for community pages</li>
             <li>Recurring rounds for regulars, one threshold each</li>
@@ -848,7 +853,7 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
         </div>
       </div>
       <div class="callout" style="margin-top:38px">
-        <p><span class="hand">what will not change:</span> no partial payouts, no operator custody, no cancel once money is in. If a feature needs an exception to those rules, it belongs in a different product.</p>
+        <p><span class="hand">the rules stay fixed.</span> Payouts stay all or nothing, the realm holds open pots, and cancel stays limited to empty rounds. A feature that needs an exception belongs in a different product.</p>
       </div>
     </div>
   </section>
@@ -860,10 +865,10 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
     <div class="wrap" style="max-width:840px">
       <p class="kicker">asked at the bar</p>
       <h2>Frequently asked questions</h2>
-      <p class="sub">The short version: hit the target and the payee gets the pot, miss it and everyone gets refunded.</p>
+      <p class="sub">Payouts, refunds, fees, and who can call what.</p>
       <div id="faq-list"></div>
       <div class="row" style="margin-top:28px;max-width:480px">
-        <a class="btn" href="#/app">Try the simulator</a>
+        <a class="btn" href="#/app">Open the simulator</a>
         <a class="btn ghost" href="#/docs">Read the docs</a>
       </div>
     </div>
@@ -875,7 +880,7 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
   <div class="wrap">
     <div>
       <div class="foot-logo">Round<span>Pot</span></div>
-      <div>Chip in for a round. Assurance contracts on Gno.land.</div>
+      <div>Chip in for a round. An assurance contract on Gno.land.</div>
       <div class="mono" style="margin-top:10px;font-size:13px;overflow-wrap:anywhere">gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</div>
     </div>
     <nav aria-label="Footer">
@@ -1191,13 +1196,13 @@ var faqs = [
   ["Can the creator cancel and take the pot?",
    "No. Cancel works only while a round has zero contributions, and only for the creator. Once money is in, the exits are payout at the target or refunds after last call."],
   ["Is there a fee?",
-   "The realm takes no cut. The full pot goes to the payee, or the full contributions go back. You pay only the normal chain gas for your own calls."],
+   "The realm takes no fee from the pot. The full pot goes to the payee, or the full contributions go back. You pay only the normal chain gas for your own calls."],
   ["Which coin does RoundPot accept?",
    "GNOT only, sent as ugnot with the Contribute call. One GNOT is 1,000,000 ugnot. The minimum target is 1 GNOT."],
   ["Where does the money sit while a round is open?",
-   "In the realm itself, under the rules of the round. No operator holds it, and no call exists that can redirect it."],
+   "In the realm itself, under the rules of the round. The contract has no call that can redirect it to an operator."],
   ["How is this different from a savings circle or a split tab?",
-   "Contributions are open amounts from anyone, with one threshold, one deadline, and one payee. No fixed shares, no rotation, no bidding, no fixed participant list."]
+   "Anyone can contribute any amount toward one threshold, by one deadline, for one payee. A savings circle instead rotates payouts among members paying fixed shares."]
 ];
 var faqBox = document.getElementById("faq-list");
 faqs.forEach(function(pair, i){

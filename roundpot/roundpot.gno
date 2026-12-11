@@ -315,7 +315,7 @@ func Render(cur realm, path string) string {
 	// Single-denom read: GetCoin, not GetCoins, so a stranger cannot
 	// inflate the read cost by sending this realm a new denom.
 	bal := banker.NewReadonlyBanker().GetCoin(cur.Address(), denom)
-	res := "# RoundPot — chip in for a round\n\n"
+	res := "# RoundPot: chip in for a round\n\n"
 	res += "Realm balance: " + formatGNOT(bal) + "\n\n"
 	if path == "" {
 		res += "## Rounds\n\n"
@@ -324,9 +324,9 @@ func Render(cur realm, path string) string {
 			return res
 		}
 		for _, r := range rounds {
-			res += "* round " + strconv.Itoa(r.id) + " — " + r.title +
-				" — " + r.status +
-				" — " + formatGNOT(r.raised) + " / " + formatGNOT(r.target) + "\n"
+			res += "* round " + strconv.Itoa(r.id) + ": " + r.title +
+				", " + r.status +
+				", " + formatGNOT(r.raised) + " / " + formatGNOT(r.target) + "\n"
 		}
 		return res
 	}
