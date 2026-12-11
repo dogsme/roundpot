@@ -277,7 +277,11 @@ header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .hero h1{font-size:clamp(40px,7.6vw,92px);text-wrap:balance;max-width:12.5em;margin-left:auto;margin-right:auto}
 .hero .lede{margin-left:auto;margin-right:auto;max-width:38em}
 .hero-note{max-width:44em;margin-left:auto;margin-right:auto}
-.stage{position:relative;max-width:1020px;margin:26px auto 0;min-height:590px;text-align:left}
+.realm-pill{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;max-width:100%;margin-top:22px;padding:9px 14px;border:1.5px solid rgba(251,246,233,.35);border-radius:999px;background:rgba(16,46,33,.55);font-family:var(--mono);font-size:13px;color:#c4d6bd;position:relative;z-index:5}
+.realm-pill a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.realm-pill button{font:inherit;font-size:12px;cursor:pointer;background:var(--amber);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 11px}
+.realm-pill button:hover{background:var(--cream)}
+.stage{position:relative;max-width:1020px;margin:48px auto 0;min-height:590px;text-align:left}
 .tabletop{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(980px,100%);
   height:330px;border-radius:50%;background:var(--felt2);border:26px solid var(--wood2);
   box-shadow:0 22px 0 rgba(0,0,0,.28),inset 0 0 0 3px rgba(251,246,233,.18)}
@@ -432,7 +436,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
         <p class="eyebrow">tonight at the table...</p>
         <h1>Chip in for a round. <span class="hl">Hit the target<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q60 3 110 8 T197 6" fill="none" stroke="#f6c453" stroke-width="5" stroke-linecap="round"/></svg></span>, or everyone gets refunded.</h1>
         <p class="lede">RoundPot is a threshold pot with a last-call deadline, dealt on Gno.land. Anyone opens a round with a target and a payee. Anyone chips in GNOT. The moment the pot fills, it pays out in full. If last call passes first, every contributor gets their money back.</p>
-        <p class="hero-note">Live on Onyx testnet. Realm: gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</p>
+        <p class="realm-pill"><span>Live on Onyx testnet</span><span aria-hidden="true">·</span><a href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener" title="gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot">realm g17p6…q42z4rv/roundpot</a><button type="button" data-copy-text="gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot">Copy realm</button></p>
       </div>
 
       <div class="stage">
