@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17402e"/>
+  <rect width="1200" height="54" fill="#3b2416"/>
+  <rect y="54" width="1200" height="10" fill="#54341d"/>
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="600" y="138" text-anchor="middle" font-size="34" font-style="italic" fill="#f6c453">tonight at the table...</text>
+    <text x="600" y="228" text-anchor="middle" font-size="96" font-weight="bold" fill="#fbf6e9">Round<tspan fill="#e9a13b">Pot</tspan></text>
+    <text x="600" y="282" text-anchor="middle" font-size="34" fill="#e6d7b8">Chip in for a round. Hit the target, or everyone is refunded.</text>
+  </g>
+  <ellipse cx="600" cy="540" rx="470" ry="118" fill="#54341d"/>
+  <ellipse cx="600" cy="528" rx="428" ry="100" fill="#1e4d38"/>
+  <ellipse cx="600" cy="528" rx="330" ry="72" fill="none" stroke="#fbf6e9" stroke-opacity=".35" stroke-width="3" stroke-dasharray="8 8"/>
+  <g transform="rotate(-13 330 470)">
+    <rect x="282" y="404" width="96" height="134" rx="14" fill="#fffaf0" stroke="#2a1c10" stroke-width="4"/>
+    <text x="300" y="444" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="#b3402e">A</text>
+    <path d="M330 462c-12-15-34-5-22 12 7 10 22 19 22 19s15-9 22-19c12-17-10-27-22-12z" fill="#b3402e"/>
+  </g>
+  <g transform="rotate(4 398 470)">
+    <rect x="352" y="400" width="96" height="134" rx="14" fill="#fffaf0" stroke="#2a1c10" stroke-width="4"/>
+    <text x="370" y="440" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="#2a1c10">K</text>
+    <path d="M400 452c-15 17-27 25-27 36 0 8 10 12 18 7-2 7-5 12-9 15h36c-4-3-7-8-9-15 8 5 18 1 18-7 0-11-12-19-27-36z" fill="#2a1c10"/>
+  </g>
+  <path d="M528 428h144c0 58-30 94-72 94s-72-36-72-94z" fill="#3b2416" stroke="#2a1c10" stroke-width="5"/>
+  <ellipse cx="600" cy="428" rx="72" ry="17" fill="#e9a13b" stroke="#2a1c10" stroke-width="5"/>
+  <circle cx="566" cy="416" r="17" fill="#f6c453" stroke="#9c620f" stroke-width="4"/>
+  <circle cx="604" cy="406" r="19" fill="#f6c453" stroke="#9c620f" stroke-width="4"/>
+  <circle cx="640" cy="418" r="15" fill="#f6c453" stroke="#9c620f" stroke-width="4"/>
+  <text x="604" y="415" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#9c620f">G</text>
+  <g stroke="#2a1c10" stroke-width="4">
+    <ellipse cx="792" cy="520" rx="46" ry="15" fill="#b3402e"/>
+    <path d="M746 520v-16a46 15 0 0 0 92 0v16" fill="#b3402e"/>
+    <ellipse cx="792" cy="504" rx="46" ry="15" fill="#c94f3a"/>
+    <ellipse cx="792" cy="486" rx="46" ry="15" fill="#2f5d8a"/>
+    <path d="M746 486v-15a46 15 0 0 0 92 0v15" fill="#2f5d8a"/>
+    <ellipse cx="792" cy="471" rx="46" ry="15" fill="#3d71a5"/>
+  </g>
+  <ellipse cx="792" cy="471" rx="27" ry="8" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="7 7"/>
+  <rect x="884" y="452" width="34" height="68" rx="7" fill="#f6ead2" stroke="#2a1c10" stroke-width="4"/>
+  <path d="M901 404c13 17 13 28 0 37-13-9-13-20 0-37z" fill="#e9a13b" stroke="#9c620f" stroke-width="3"/>
+  <text x="600" y="612" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="23" fill="#b9c9b4">live on Onyx testnet · assurance contracts on Gno.land</text>
+</svg>

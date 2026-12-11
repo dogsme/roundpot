@@ -5,154 +5,400 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoundPot. Chip in for a round.</title>
 <meta name="description" content="RoundPot is an assurance contract on Gno.land. Open a round, chip in GNOT, hit the target before last call or everyone is refunded.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2317130e'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8a33d' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e8a33d'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RoundPot. Chip in for a round.">
+<meta property="og:description" content="A threshold pot with a last-call deadline. Hit the target and the pot pays out. Miss it and everyone is refunded. Live on Onyx testnet.">
+<meta property="og:url" content="https://dogsme.github.io/roundpot/">
+<meta property="og:image" content="https://dogsme.github.io/roundpot/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoundPot. Chip in for a round.">
+<meta name="twitter:description" content="Chip in GNOT. Hit the target before last call, or everyone gets refunded.">
+<meta name="twitter:image" content="https://dogsme.github.io/roundpot/og.svg">
+<meta name="theme-color" content="#17402e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317402e'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23e9a13b' stroke-width='2' stroke-dasharray='4 5'/%3E%3Cpath d='M16 30h32c0 10-7 17-16 17S16 40 16 30z' fill='%233b2416'/%3E%3Cellipse cx='32' cy='30' rx='16' ry='4.5' fill='%23e9a13b'/%3E%3Ccircle cx='25' cy='27' r='4' fill='%23f6c453' stroke='%23b97a1e'/%3E%3Ccircle cx='34' cy='25' r='4.5' fill='%23f6c453' stroke='%23b97a1e'/%3E%3Ccircle cx='41' cy='28' r='3.5' fill='%23f6c453' stroke='%23b97a1e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,700&family=Public+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#17130e; --ink2:#241c12; --paper:#faf6ee; --paper2:#f1e8d8;
-  --amber:#e8a33d; --amber-d:#b97a1e; --green:#2e7d4f; --red:#b3402e;
-  --muted:#6f6353; --line:#e2d5bd; --card:#fffdf8; --radius:14px;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  --serif:Georgia,"Times New Roman",serif;
+  --felt:#17402e; --felt2:#1e4d38; --felt-deep:#102e21;
+  --wood:#3b2416; --wood2:#54341d; --wood3:#6f4827;
+  --amber:#e9a13b; --amber2:#f6c453; --amber-d:#9c620f;
+  --cream:#f6ead2; --paper:#fbf3df; --card:#fffaf0;
+  --ink:#2a1c10; --muted:#6f5b43; --line:#e0cda6;
+  --red:#b3402e; --blue:#2f5d8a; --chalk:#fbf6e9;
+  --display:"Fraunces",Georgia,serif;
+  --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --hand:"Caveat","Segoe Script",cursive;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--amber-d)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;height:62px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.logo-mark{width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
-.logo-mark i{width:16px;height:16px;border-radius:50%;border:4px solid var(--amber);display:block;position:relative}
-.logo-mark i:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--amber)}
-.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{color:var(--ink2);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 11px;border-radius:9px}
-.nav nav a:hover{background:var(--paper2)}
-.nav nav a.active{background:var(--ink);color:var(--paper)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);
-  padding:12px 20px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:var(--sans)}
-.btn:hover{background:var(--ink2)}
-.btn.amber{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-.btn.amber:hover{background:#f0b155}
-.btn.ghost{background:transparent;color:var(--ink);border-color:#c9b48c}
-.btn.small{padding:8px 14px;font-size:13.5px;border-radius:9px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+::selection{background:var(--amber);color:var(--ink)}
+
+/* ---------- header: the wood bar ---------- */
+header{position:sticky;top:0;z-index:30;background:var(--wood);border-bottom:4px solid var(--wood3);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14'%3E%3Cpath d='M0 4 Q30 2 60 4 T120 4' fill='none' stroke='%234a2e1a' stroke-width='1.4'/%3E%3Cpath d='M0 10 Q30 12 60 10 T120 10' fill='none' stroke='%23301d10' stroke-width='1.2'/%3E%3C/svg%3E")}
+.nav{display:flex;align-items:center;gap:16px;min-height:66px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:900;font-size:24px;color:var(--cream);text-decoration:none;letter-spacing:.01em}
+.logo svg{flex:none}
+.logo .pot-word{color:var(--amber)}
+.nav nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:#ecd9b4;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;border-radius:999px}
+.nav nav a:hover{background:var(--wood2);color:var(--cream)}
+.nav nav a.active{background:var(--amber);color:var(--ink)}
+
+/* ---------- buttons: chunky game pieces ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--felt2);color:var(--cream);
+  border:2px solid var(--ink);padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;
+  text-decoration:none;cursor:pointer;font-family:var(--sans);box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn.amber:hover{background:var(--amber2)}
+.btn.cream{background:var(--cream);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:0 4px 0 rgba(42,28,16,.35)}
+.btn.small{padding:8px 16px;font-size:13.5px;box-shadow:0 3px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
 .page{display:none}
 .page.on{display:block}
-/* hero */
-.hero{background:var(--ink);color:var(--paper);overflow:hidden}
-.hero .wrap{padding:74px 20px 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 16px}
-h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.015em;margin:0 0 18px}
-h1 .hl{color:var(--amber);font-style:italic}
-.lede{font-size:18px;color:#d8cbb2;max-width:34em;margin:0 0 28px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-note{font-size:13px;color:#a3937a;margin-top:16px;font-family:var(--mono)}
-.pot-card{background:#201912;border:1px solid #3a2d1b;border-radius:18px;padding:24px}
-.pot-card .pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.pot-card h3{margin:0;font-family:var(--serif);font-size:22px}
-.pill{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid}
-.pill.open{color:var(--amber);border-color:#6b4d1c;background:#2b2010}
-.pill.paid{color:#7fd6a4;border-color:#245c3a;background:#12271b}
-.pill.refunded,.pill.cancelled{color:#e8a08f;border-color:#6e3226;background:#2b1712}
-.pot-nums{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}
-.pot-nums b{font-size:42px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.pot-nums span{color:#a3937a;font-size:15px}
-.bar{height:12px;border-radius:999px;background:#332818;overflow:hidden;margin:10px 0 14px}
-.bar i{display:block;height:100%;background:var(--amber);border-radius:999px;transition:width .5s ease}
-.pc-rows{font-size:14px;color:#c9b896}
-.pc-rows div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #332818}
-.pc-rows b{color:var(--paper);font-variant-numeric:tabular-nums;font-weight:600}
-section{padding:64px 0}
-h2{font-family:var(--serif);font-size:clamp(28px,4vw,38px);letter-spacing:-.015em;margin:0 0 12px;line-height:1.15}
-.sub{color:var(--muted);max-width:44em;margin:0 0 34px;font-size:16.5px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.card h3{margin:0 0 8px;font-size:17px}
+
+/* ---------- hero: the felt table ---------- */
+.hero{background:var(--felt);color:var(--cream);position:relative;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='3' cy='4' r='1' fill='%231b4633'/%3E%3Ccircle cx='16' cy='14' r='1' fill='%23133627'/%3E%3Ccircle cx='23' cy='6' r='.8' fill='%2322563f'/%3E%3Ccircle cx='9' cy='21' r='.8' fill='%231b4633'/%3E%3C/svg%3E")}
+.hero-rail{height:16px;background:var(--wood2);border-bottom:3px solid var(--wood);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='16'%3E%3Cpath d='M0 5 Q35 3 70 5 T140 5' fill='none' stroke='%236f4827' stroke-width='1.6'/%3E%3Cpath d='M0 11 Q35 13 70 11 T140 11' fill='none' stroke='%234a2e1a' stroke-width='1.4'/%3E%3C/svg%3E")}
+.hero .wrap{padding:58px 20px 66px;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;position:relative}
+.eyebrow{font-family:var(--hand);font-size:26px;font-weight:700;color:var(--amber2);margin:0 0 6px;transform:rotate(-1.5deg);display:inline-block}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(42px,6.2vw,68px);line-height:1.02;letter-spacing:-.01em;margin:0 0 20px;color:var(--chalk)}
+h1 .hl{color:var(--amber);font-style:italic;position:relative;white-space:nowrap}
+h1 .hl svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22em}
+.lede{font-size:18px;color:#e6d7b8;max-width:33em;margin:0 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{font-size:13px;color:#b9c9b4;margin-top:20px;font-family:var(--mono);word-break:break-all}
+.chalk-note{font-family:var(--hand);font-size:23px;color:#d9e6d2;transform:rotate(-1deg);display:inline-block;margin-top:14px}
+
+/* chalkboard pot card, hung over the table */
+.board{background:#20302a;border:10px solid var(--wood2);border-radius:18px;padding:22px 24px 24px;position:relative;
+  box-shadow:0 14px 0 rgba(0,0,0,.22);transform:rotate(.6deg)}
+.board:before,.board:after{content:"";position:absolute;top:-26px;width:3px;height:22px;background:#c9a86a}
+.board:before{left:44px;transform:rotate(9deg)}
+.board:after{right:44px;transform:rotate(-9deg)}
+.board-inner{border:2px dashed rgba(251,246,233,.4);border-radius:10px;padding:18px 20px}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.board h3{margin:0;font-family:var(--hand);font-size:34px;font-weight:700;color:var(--chalk);line-height:1}
+.pill{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2px solid}
+.pill.open{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+.pill.paid{color:#dff3e4;background:#256b45;border-color:#3f9a68}
+.pill.refunded,.pill.cancelled{color:#fbe3da;background:#7c2d1e;border-color:#b3402e}
+.pot-nums{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;color:#cfe0cb}
+.pot-nums b{font-family:var(--display);font-size:52px;font-weight:900;color:var(--chalk);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.pot-nums span{font-size:15px}
+/* progress as a row of chips filling up */
+.chipbar{display:flex;gap:7px;margin:14px 0 16px}
+.chipbar i{flex:1;height:22px;border-radius:999px;border:2px dashed rgba(251,246,233,.45);position:relative}
+.chipbar i.full{background:var(--amber);border:2px solid var(--amber2)}
+.chipbar i.full:after{content:"";position:absolute;inset:4px;border-radius:999px;border:2px dashed rgba(42,28,16,.55)}
+.pc-rows{font-size:14.5px;color:#cfe0cb}
+.pc-rows div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px dashed rgba(251,246,233,.28)}
+.pc-rows b{color:var(--chalk);font-variant-numeric:tabular-nums;text-align:right}
+.board .row{margin-top:18px}
+.board .hero-note{color:#9db8a2;margin:14px 0 0;font-size:12.5px}
+.table-scene{display:block;width:100%;height:auto;margin:2px auto 6px}
+
+/* ---------- live ticket strip ---------- */
+.ticket{background:var(--amber);color:var(--ink);border-bottom:3px solid var(--ink)}
+.ticket .wrap{padding-top:16px;padding-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ticket p{margin:0;font-size:15.5px;max-width:46em}
+.ticket .stamp{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  border:2px solid var(--ink);border-radius:6px;padding:3px 8px;transform:rotate(-2deg);display:inline-block;margin-right:10px;background:var(--cream)}
+
+/* ---------- stats: chalk tally board ---------- */
+.stats{background:var(--felt-deep);color:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:8px;padding-bottom:8px}
+.stat{padding:24px 22px;border-left:2px dashed rgba(251,246,233,.25)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat small{display:block;font-family:var(--hand);font-size:21px;color:var(--amber2);margin-bottom:2px}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--chalk);line-height:1.1}
+.stat span{font-size:13.5px;color:#b9c9b4}
+
+/* ---------- sections and playing cards ---------- */
+section{padding:68px 0}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(30px,4.2vw,42px);letter-spacing:-.01em;margin:0 0 12px;line-height:1.12}
+h2 .hand{font-family:var(--hand);font-weight:700;color:var(--amber-d);font-size:.82em}
+.sub{color:var(--muted);max-width:44em;margin:0 0 36px;font-size:16.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:26px;box-shadow:0 5px 0 rgba(42,28,16,.85);position:relative}
+.card h3{margin:0 0 8px;font-size:18px;font-family:var(--display);font-weight:900}
 .card p{margin:0;color:var(--muted);font-size:15px}
-.step-n{font-family:var(--mono);font-size:12px;color:var(--amber-d);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper2)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px;padding-bottom:30px}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat span{font-size:13.5px;color:var(--muted)}
-.stat small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-d);margin-bottom:4px}
+.playing{padding:30px 26px 34px}
+.playing:nth-child(1){transform:rotate(-1.2deg)}
+.playing:nth-child(2){transform:rotate(.5deg) translateY(8px)}
+.playing:nth-child(3){transform:rotate(1.2deg)}
+.playing:hover{transform:rotate(0) translateY(-4px)}
+.playing{transition:transform .15s}
+.corner{position:absolute;top:12px;left:16px;text-align:center;line-height:1;font-family:var(--display);font-weight:900;font-size:20px}
+.corner svg{display:block;margin:3px auto 0}
+.corner.red{color:var(--red)} .corner.black{color:var(--ink)} .corner.green{color:var(--felt2)}
+.playing .step-n{font-family:var(--hand);font-size:24px;font-weight:700;color:var(--amber-d);margin:26px 0 4px}
+.chip-stack{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 code,.mono{font-family:var(--mono);font-size:.92em}
-pre{background:var(--ink);color:#ecdfc6;border-radius:var(--radius);padding:20px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:0}
-pre .cm{color:#9a8a6d}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--paper2);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+pre{background:var(--felt-deep);color:#e9dfc4;border:2px solid var(--ink);border-radius:16px;padding:20px;overflow-x:auto;
+  font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:0;box-shadow:0 5px 0 rgba(42,28,16,.85)}
+pre .cm{color:#93a98e}
+.table-scroll{overflow-x:auto;border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 rgba(42,28,16,.85);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:13px 16px;border-bottom:1.5px dashed var(--line);vertical-align:top}
+th{background:var(--felt);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
 tr:last-child td{border-bottom:none}
-.callout{border-left:4px solid var(--amber);background:#fdf3df;padding:16px 20px;border-radius:0 var(--radius) var(--radius) 0;font-size:15px}
+.callout{border:2px solid var(--ink);background:#fdeecb;padding:20px 24px;border-radius:16px;font-size:15.5px;box-shadow:0 5px 0 rgba(42,28,16,.85);position:relative}
 .callout p{margin:0}
-footer{background:var(--ink);color:#a3937a;padding:44px 0 36px;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{color:#d8cbb2;text-decoration:none}
+.callout .hand{font-family:var(--hand);font-size:24px;font-weight:700;color:var(--amber-d)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row .btn{flex:1}
+
+/* ---------- footer: underside of the bar ---------- */
+footer{background:var(--wood);color:#cdb894;padding:46px 0 38px;font-size:14px;border-top:6px solid var(--wood3)}
+footer a{color:#ecd9b4;text-decoration:none;font-weight:600}
 footer a:hover{color:var(--amber)}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}
-/* app */
-.sim-banner{background:#fdf3df;border:1px solid #ecd9ac;color:#6b5316;border-radius:var(--radius);padding:14px 18px;font-size:14.5px;margin-bottom:22px}
-.app-grid{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
-label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;align-content:flex-start}
+.foot-logo{font-family:var(--display);font-weight:900;font-size:22px;color:var(--cream);margin-bottom:6px}
+.foot-logo span{color:var(--amber)}
+
+/* ---------- app: the table itself ---------- */
+.app-hero{background:var(--felt);color:var(--cream);padding:52px 0 120px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='3' cy='4' r='1' fill='%231b4633'/%3E%3Ccircle cx='16' cy='14' r='1' fill='%23133627'/%3E%3Ccircle cx='23' cy='6' r='.8' fill='%2322563f'/%3E%3C/svg%3E")}
+.app-hero h2{color:var(--chalk)}
+.app-hero .sub{color:#cfe0cb;margin-bottom:0}
+.sim-banner{background:#fdeecb;border:2px solid var(--ink);color:#5c430f;border-radius:16px;padding:16px 20px;
+  font-size:14.5px;margin:-86px 0 26px;box-shadow:0 5px 0 rgba(42,28,16,.85);position:relative;z-index:2}
+.sim-banner .hand{font-family:var(--hand);font-size:23px;font-weight:700;color:var(--amber-d)}
+.app-grid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
+label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 label:first-child{margin-top:0}
-input,select{width:100%;padding:11px 13px;border:1px solid #cdbb96;border-radius:10px;font-size:15px;font-family:var(--sans);background:#fff;color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
+input,select{width:100%;padding:11px 13px;border:2px solid var(--ink);border-radius:12px;font-size:15px;
+  font-family:var(--sans);background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--amber);outline-offset:1px}
 .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row .btn{flex:1;justify-content:center}
-.round-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:18px;margin-bottom:14px;cursor:pointer}
-.round-item.sel{border-color:var(--amber-d);box-shadow:0 0 0 2px #f3ddba}
-.round-item .ri-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.round-item h3{margin:0;font-size:17px}
-.round-item .bar{background:var(--paper2)}
-.round-item .bar i{background:var(--amber)}
+.round-item{border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:20px;margin-bottom:16px;
+  cursor:pointer;box-shadow:0 4px 0 rgba(42,28,16,.85);position:relative}
+.round-item.sel{box-shadow:0 4px 0 var(--amber-d),0 0 0 3px var(--amber)}
+.round-item .ri-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.round-item h3{margin:0;font-family:var(--display);font-weight:900;font-size:19px}
+.round-item .chipbar i{border-color:#c9b48c}
+.round-item .chipbar i.full{border-color:var(--amber-d)}
 .ri-meta{font-size:13.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
-.pill.light.open{color:var(--amber-d);background:#fdf3df;border-color:#ecd9ac}
-.pill.light.paid{color:var(--green);background:#e6f3ec;border-color:#bcdcc9}
-.pill.light.refunded,.pill.light.cancelled{color:var(--red);background:#fbeae6;border-color:#f0c9bf}
-.ledger{font-size:14px}
-.ledger div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pill.light.open{color:var(--ink);background:var(--amber);border-color:var(--ink)}
+.pill.light.paid{color:#fff;background:#256b45;border-color:var(--ink)}
+.pill.light.refunded,.pill.light.cancelled{color:#fff;background:var(--red);border-color:var(--ink)}
+.ledger{font-size:14.5px}
+.ledger div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1.5px dashed var(--line);font-variant-numeric:tabular-nums}
 .ledger div:last-child{border-bottom:none}
-.log{font-family:var(--mono);font-size:12.8px;background:var(--ink);color:#ecdfc6;border-radius:var(--radius);padding:16px 18px;max-height:260px;overflow-y:auto;line-height:1.7}
-.log .ok{color:#7fd6a4}.log .err{color:#e8a08f}.log .dim{color:#9a8a6d}
-.empty{border:1.5px dashed #cdbb96;border-radius:var(--radius);padding:36px 24px;text-align:center;color:var(--muted)}
+.chalk-ledger{background:#20302a;border:8px solid var(--wood2);border-radius:16px;color:#cfe0cb;box-shadow:0 6px 0 rgba(42,28,16,.85)}
+.chalk-ledger h3{color:var(--chalk);font-family:var(--hand);font-size:30px}
+.chalk-ledger .ledger div{border-bottom-color:rgba(251,246,233,.28)}
+.chalk-ledger .hint{color:#9db8a2}
+.log{font-family:var(--mono);font-size:12.8px;background:#20302a;color:#e9dfc4;border:8px solid var(--wood2);
+  border-radius:16px;padding:16px 18px;max-height:280px;overflow-y:auto;line-height:1.7;box-shadow:0 6px 0 rgba(42,28,16,.85)}
+.log .ok{color:#8fd6a8}.log .err{color:#f0a08d}.log .dim{color:#93a98e}
+.empty{border:2.5px dashed #c9b48c;border-radius:18px;padding:38px 24px;text-align:center;color:var(--muted);background:var(--card)}
+.empty .hand{font-family:var(--hand);font-size:27px;font-weight:700;color:var(--amber-d);display:block}
 .chip-row{display:grid;grid-template-columns:1fr 130px;gap:10px}
-.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preset{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid #cdbb96;background:#fff;cursor:pointer}
-.preset:hover{border-color:var(--amber-d);background:#fdf3df}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);
-  padding:12px 20px;border-radius:11px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset{font-family:var(--mono);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  border:2px solid var(--ink);background:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(42,28,16,.85)}
+.preset:hover{background:#fdeecb}
+.chip-preset{width:64px;height:64px;border-radius:50%;padding:0;font-size:12px;position:relative;background:var(--red);color:#fff}
+.chip-preset:nth-child(2){background:var(--blue)}
+.chip-preset:nth-child(3){background:var(--felt2)}
+.chip-preset:nth-child(4){background:var(--ink)}
+.chip-preset:after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed rgba(255,255,255,.75);pointer-events:none}
+.chip-preset:hover{filter:brightness(1.12);background:inherit}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);
+  border:2px solid var(--amber);padding:13px 22px;border-radius:999px;font-size:14.5px;font-weight:700;opacity:0;
+  pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* faq */
-.faq-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:12px;overflow:hidden}
-.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 20px;font-size:16px;font-weight:700;font-family:var(--sans);cursor:pointer;display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
-.faq-q span:last-child{color:var(--amber-d);font-family:var(--mono)}
+
+/* ---------- faq: the menu board ---------- */
+.faq-item{border:2px solid var(--ink);border-radius:16px;background:var(--card);margin-bottom:14px;overflow:hidden;box-shadow:0 4px 0 rgba(42,28,16,.85)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 20px;font-size:16px;font-weight:800;
+  font-family:var(--sans);cursor:pointer;display:flex;justify-content:space-between;gap:14px;color:var(--ink);align-items:center}
+.faq-q .mark{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--mono);font-size:16px}
 .faq-a{display:none;padding:0 20px 18px;color:var(--muted);font-size:15px}
 .faq-item.open .faq-a{display:block}
-.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.road .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-d)}
+
+/* ---------- roadmap: three menu boards ---------- */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.road .card:nth-child(2){background:#20302a;color:#cfe0cb;transform:rotate(.6deg)}
+.road .card:nth-child(2) h3{color:var(--chalk)}
+.road .card:nth-child(2) ul{color:#b9c9b4}
+.road .card:nth-child(1){transform:rotate(-.6deg)}
+.road .card:nth-child(3){transform:rotate(-.4deg)}
+.road .tag{font-family:var(--hand);font-size:25px;font-weight:700;color:var(--amber-d)}
+.road .card:nth-child(2) .tag{color:var(--amber2)}
 .road ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.road li{margin-bottom:7px}
-.copy-row{display:flex;gap:10px;align-items:stretch}
-.copy-row code{flex:1;background:var(--ink);color:#ecdfc6;border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap;font-size:13px}
-@media(max-width:860px){
-  .hero .wrap{grid-template-columns:1fr;padding:48px 20px 44px}
+.road li{margin-bottom:8px}
+.copy-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.copy-row code{flex:1;min-width:240px;background:var(--felt-deep);color:#e9dfc4;border:2px solid var(--ink);
+  border-radius:12px;padding:12px 14px;overflow-x:auto;white-space:nowrap;font-size:13px}
+.page-head{padding:52px 0 0}
+.kicker{font-family:var(--hand);font-size:26px;font-weight:700;color:var(--amber-d);transform:rotate(-1.2deg);display:inline-block;margin:0 0 4px}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding:42px 20px 52px;gap:44px}
   .grid3,.grid2,.road{grid-template-columns:1fr}
+  .playing:nth-child(2){transform:rotate(.5deg)}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-left:none;padding:18px 10px}
   .app-grid{grid-template-columns:1fr}
-  .nav{height:auto;padding:12px 0;flex-wrap:wrap}
   .nav nav{margin-left:0}
-  section{padding:44px 0}
+  section{padding:46px 0}
+  h1 .hl{white-space:normal}
+  .board{transform:none}
 }
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== COMPOSITION: tavern tabletop, not nav+hero+stats template ===== */
+/* hanging-sign navigation on a wood beam */
+header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.nav{min-height:58px;position:relative}
+.logo{position:relative;background:var(--cream);color:var(--ink);border:3px solid var(--ink);
+  border-radius:14px;padding:7px 16px 9px 10px;box-shadow:0 6px 0 rgba(0,0,0,.35);
+  transform-origin:50% -18px;animation:sway 7s ease-in-out infinite;margin-top:16px;margin-bottom:-26px;z-index:5}
+.logo:before,.logo:after{content:"";position:absolute;top:-19px;width:3px;height:19px;background:#c9a86a}
+.logo:before{left:26px;transform:rotate(7deg)}
+.logo:after{right:26px;transform:rotate(-7deg)}
+.logo .pot-word{color:var(--amber-d)}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.nav nav{align-items:flex-start}
+.nav nav a{position:relative;background:var(--wood2);border:2px solid rgba(0,0,0,.45);border-radius:4px 4px 12px 12px;
+  padding:14px 13px 8px;margin-top:-8px;transform-origin:50% 0}
+.nav nav a:before{content:"";position:absolute;top:0;left:50%;width:2px;height:9px;background:#c9a86a}
+.nav nav a:nth-child(odd){transform:rotate(-1.6deg)}
+.nav nav a:nth-child(even){transform:rotate(1.4deg) translateY(3px)}
+.nav nav a:hover{background:var(--wood3);transform:rotate(0)}
+.nav nav a.active{background:var(--amber);color:var(--ink);transform:rotate(0) translateY(2px)}
+
+/* hero: sign headline over a table, pot centre stage */
+.hero .wrap{display:block;text-align:center;padding:76px 20px 0}
+.hero h1{font-size:clamp(48px,7.6vw,92px);max-width:12.5em;margin-left:auto;margin-right:auto}
+.hero .lede{margin-left:auto;margin-right:auto;max-width:38em}
+.hero-note{max-width:44em;margin-left:auto;margin-right:auto}
+.stage{position:relative;max-width:1020px;margin:26px auto 0;min-height:560px;text-align:left}
+.tabletop{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(980px,104%);
+  height:330px;border-radius:50%;background:var(--felt2);border:26px solid var(--wood2);
+  box-shadow:0 22px 0 rgba(0,0,0,.28),inset 0 0 0 3px rgba(251,246,233,.18)}
+.tabletop:after{content:"";position:absolute;inset:34px 70px;border-radius:50%;border:2.5px dashed rgba(251,246,233,.35)}
+.stage .table-scene{position:absolute;left:50%;top:-6px;transform:translateX(-58%);width:min(620px,88%);z-index:2}
+.stage .board{position:absolute;right:-6px;bottom:44px;width:368px;z-index:4}
+.seat-cta{position:absolute;left:0;bottom:64px;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.seat-cta .btn{font-size:16.5px;padding:15px 26px}
+.seat-cta .btn:nth-child(1){transform:rotate(-2deg)}
+.seat-cta .btn:nth-child(2){transform:rotate(1.5deg);margin-left:26px}
+.seat-cta .btn:hover{transform:rotate(0) translateY(2px)}
+.seat-cta .chalk-note{margin:2px 0 0 8px}
+.lantern{position:absolute;top:-34px;z-index:1;transform-origin:50% 0;animation:sway 9s ease-in-out infinite}
+.lantern.l{left:2%}.lantern.r{right:2%;animation-delay:-4s}
+.flame{transform-origin:center;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1)}45%{transform:scale(1.07,.94)}70%{transform:scale(.96,1.05)}}
+.hero-foot{height:54px}
+
+/* live pot + house rules: one chalkboard menu, no ticket/stats strips */
+.menu-wrap{padding:64px 0 8px}
+.menu-board{background:#20302a;border:12px solid var(--wood2);border-radius:20px;color:#cfe0cb;
+  box-shadow:0 12px 0 rgba(42,28,16,.85);padding:34px 38px;transform:rotate(-.4deg);position:relative}
+.menu-board:before,.menu-board:after{content:"";position:absolute;top:-30px;width:3px;height:24px;background:#8a6a3c}
+.menu-board:before{left:70px;transform:rotate(8deg)}
+.menu-board:after{right:70px;transform:rotate(-8deg)}
+.menu-head{text-align:center;border-bottom:2px dashed rgba(251,246,233,.35);padding-bottom:18px;margin-bottom:24px}
+.menu-head .hand{font-family:var(--hand);font-size:30px;color:var(--amber2)}
+.menu-head h2{color:var(--chalk);margin:0;font-size:clamp(30px,4vw,44px)}
+.menu-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px}
+.menu-board h3{font-family:var(--hand);font-size:32px;color:var(--chalk);margin:0 0 12px}
+.menu-board p{margin:0 0 16px;font-size:15.5px}
+.menu-line{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:15.5px}
+.menu-line .dots{flex:1;border-bottom:2.5px dotted rgba(251,246,233,.45);transform:translateY(-4px)}
+.menu-line b{color:var(--chalk);font-family:var(--display);font-weight:900;font-size:19px;white-space:nowrap}
+.menu-line small{display:block;color:#9db8a2;font-size:12.5px}
+.live-pot-num{font-family:var(--display);font-weight:900;font-size:58px;color:var(--chalk);line-height:1}
+.live-pot-num span{font-size:19px;color:var(--amber2)}
+
+/* steps: a fanned hand of cards on a felt band */
+.fan-section{background:var(--felt);color:var(--cream);margin-top:64px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='3' cy='4' r='1' fill='%231b4633'/%3E%3Ccircle cx='16' cy='14' r='1' fill='%23133627'/%3E%3C/svg%3E")}
+.fan-section h2{color:var(--chalk)}
+.fan-section .sub{color:#cfe0cb}
+.fan-section .kicker{color:var(--amber2)}
+.fan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:980px;margin:54px auto 10px}
+.fan .playing{color:var(--ink);min-height:300px}
+.fan .playing:nth-child(1){transform:rotate(-6deg) translateY(22px);z-index:1}
+.fan .playing:nth-child(2){transform:rotate(0) translateY(-16px);z-index:3}
+.fan .playing:nth-child(3){transform:rotate(6deg) translateY(22px);z-index:2}
+.fan .playing:hover{transform:rotate(0) translateY(-26px);z-index:5}
+
+/* checked section: asymmetric offset rhythm */
+.offset-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.offset-grid .card:nth-child(2){transform:translateY(34px) rotate(.7deg)}
+.offset-grid .card:nth-child(3){transform:rotate(-.6deg)}
+.offset-grid .card:nth-child(4){transform:translateY(34px)}
+
+/* subpage heads: hanging wooden signs */
+.page-head .wrap>h2{display:inline-block;background:var(--wood);color:var(--cream);border:3px solid var(--ink);
+  border-radius:14px;padding:12px 26px 14px;box-shadow:0 7px 0 rgba(42,28,16,.85);transform:rotate(-1deg);margin-bottom:26px}
+.page-head .kicker{display:block;margin-bottom:14px}
+.app-hero h2{display:inline-block;background:var(--wood);border:3px solid var(--ink);border-radius:14px;
+  padding:12px 26px 14px;box-shadow:0 7px 0 rgba(0,0,0,.4);transform:rotate(-1deg)}
+.app-hero .eyebrow{display:block}
+
+/* footer: centred hanging sign, tag nav */
+footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:20px}
+footer nav{justify-content:center}
+footer nav a{background:var(--wood2);border:2px solid rgba(0,0,0,.45);border-radius:4px 4px 12px 12px;padding:10px 14px 7px}
+footer nav a:nth-child(odd){transform:rotate(-1.5deg)}
+footer nav a:nth-child(even){transform:rotate(1.5deg)}
+
+@media(max-width:900px){
+  .logo{margin-bottom:-18px}
+  .nav nav a{padding:12px 10px 7px;font-size:13.5px}
+  .hero .wrap{padding-top:64px}
+  .stage{min-height:0;display:flex;flex-direction:column;align-items:center;padding-bottom:44px}
+  .tabletop{height:240px;bottom:auto;top:120px;width:118%}
+  .stage .table-scene{position:relative;left:auto;top:auto;transform:none;width:min(520px,100%);margin-top:6px}
+  .seat-cta{position:relative;left:auto;bottom:auto;align-items:center;margin-top:8px}
+  .seat-cta .btn:nth-child(2){margin-left:0}
+  .stage .board{position:relative;right:auto;bottom:auto;width:min(400px,100%);margin-top:34px}
+  .lantern{display:none}
+  .menu-grid{grid-template-columns:1fr;gap:30px}
+  .menu-board{padding:26px 22px;transform:none}
+  .fan{grid-template-columns:1fr;gap:20px;max-width:440px;margin-top:30px}
+  .fan .playing{min-height:0}
+  .fan .playing:nth-child(1){transform:rotate(-2deg)}
+  .fan .playing:nth-child(2){transform:rotate(1deg)}
+  .fan .playing:nth-child(3){transform:rotate(-1deg)}
+  .offset-grid{grid-template-columns:1fr}
+  .offset-grid .card{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){.logo,.lantern,.flame{animation:none}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#/"><span class="logo-mark"><i></i></span>RoundPot</a>
-    <nav id="mainnav">
+    <a class="logo" href="#/" aria-label="RoundPot home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#17402e"/><circle cx="32" cy="32" r="28" fill="none" stroke="#e9a13b" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M15 31h34c0 10-7.5 17-17 17S15 41 15 31z" fill="#f6ead2"/><ellipse cx="32" cy="31" rx="17" ry="4.5" fill="#e9a13b"/><circle cx="24" cy="28" r="4" fill="#f6c453" stroke="#9c620f"/><circle cx="34" cy="26" r="4.5" fill="#f6c453" stroke="#9c620f"/><circle cx="42" cy="29" r="3.5" fill="#f6c453" stroke="#9c620f"/></svg>
+      Round<span class="pot-word">Pot</span>
+    </a>
+    <nav id="mainnav" aria-label="Main">
       <a href="#/app" data-route="app">App</a>
       <a href="#/how" data-route="how">How it works</a>
       <a href="#/docs" data-route="docs">Docs</a>
@@ -166,75 +412,149 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
 <!-- ============ LANDING ============ -->
 <div class="page" id="page-home">
   <div class="hero">
+    <div class="hero-rail" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <p class="eyebrow">Assurance contracts on Gno.land</p>
-        <h1>Chip in for a round. <span class="hl">Hit the target, or everyone gets refunded.</span></h1>
-        <p class="lede">RoundPot is a threshold pot with a last-call deadline. Anyone opens a round with a target and a payee. Anyone chips in GNOT. The moment the pot fills, it pays out in full. If last call passes first, every contributor gets their money back.</p>
-        <div class="hero-cta">
-          <a class="btn amber" href="#/app">Try the simulator</a>
-          <a class="btn ghost" style="color:var(--paper);border-color:#55452c" href="#/how">How it works</a>
-        </div>
+        <p class="eyebrow">tonight at the table...</p>
+        <h1>Chip in for a round. <span class="hl">Hit the target<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q60 3 110 8 T197 6" fill="none" stroke="#f6c453" stroke-width="5" stroke-linecap="round"/></svg></span>, or everyone gets refunded.</h1>
+        <p class="lede">RoundPot is a threshold pot with a last-call deadline, dealt on Gno.land. Anyone opens a round with a target and a payee. Anyone chips in GNOT. The moment the pot fills, it pays out in full. If last call passes first, every contributor gets their money back.</p>
         <p class="hero-note">Live on Onyx testnet. Realm: gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</p>
       </div>
-      <div class="pot-card" aria-label="Example round">
-        <div class="pc-top"><h3>Friday round</h3><span class="pill open" id="hero-pill">Open</span></div>
-        <div class="pot-nums"><b id="hero-raised">1</b><span>of <span id="hero-target">2</span> GNOT raised</span></div>
-        <div class="bar"><i id="hero-bar" style="width:50%"></i></div>
-        <div class="pc-rows">
-          <div><span>Payee</span><b>Carol, the barkeep</b></div>
-          <div><span>Contributors</span><b id="hero-contribs">1</b></div>
-          <div><span>Last call</span><b>in 60 minutes</b></div>
-          <div><span>If the target is missed</span><b>Full refund to all</b></div>
+
+      <div class="stage">
+        <div class="tabletop" aria-hidden="true"></div>
+        <svg class="lantern l" width="54" height="120" viewBox="0 0 54 120" aria-hidden="true"><line x1="27" y1="0" x2="27" y2="34" stroke="#c9a86a" stroke-width="3"/><rect x="10" y="34" width="34" height="52" rx="9" fill="#3b2416" stroke="#2a1c10" stroke-width="3"/><rect x="17" y="42" width="20" height="36" rx="6" fill="#f6c453"/><path class="flame" d="M27 50c6 8 6 13 0 17-6-4-6-9 0-17z" fill="#e9a13b"/><rect x="16" y="86" width="22" height="7" rx="3" fill="#54341d"/></svg>
+        <svg class="lantern r" width="54" height="120" viewBox="0 0 54 120" aria-hidden="true"><line x1="27" y1="0" x2="27" y2="34" stroke="#c9a86a" stroke-width="3"/><rect x="10" y="34" width="34" height="52" rx="9" fill="#3b2416" stroke="#2a1c10" stroke-width="3"/><rect x="17" y="42" width="20" height="36" rx="6" fill="#f6c453"/><path class="flame" d="M27 50c6 8 6 13 0 17-6-4-6-9 0-17z" fill="#e9a13b"/><rect x="16" y="86" width="22" height="7" rx="3" fill="#54341d"/></svg>
+        <div class="seat-cta">
+          <a class="btn amber" href="#/app">Take a seat: try the simulator</a>
+          <a class="btn cream" href="#/how">How it works</a>
+          <span class="chalk-note">no house cut. no one holds the pot.</span>
         </div>
-        <div class="row" style="margin-top:18px">
-          <button class="btn amber" id="hero-chip">Chip in 1 GNOT</button>
-          <button class="btn ghost" style="color:var(--paper);border-color:#55452c" id="hero-reset">Reset</button>
+        <svg class="table-scene" viewBox="0 0 460 150" role="img" aria-label="A game table with a pot of coins in the middle, playing cards, chip stacks and a candle">
+          <ellipse cx="230" cy="122" rx="215" ry="24" fill="#102e21"/>
+          <ellipse cx="230" cy="112" rx="215" ry="26" fill="#54341d"/>
+          <ellipse cx="230" cy="108" rx="196" ry="21" fill="#1e4d38"/>
+          <!-- fanned cards, left -->
+          <g transform="rotate(-14 105 92)"><rect x="78" y="48" width="54" height="76" rx="8" fill="#fffaf0" stroke="#2a1c10" stroke-width="2.5"/><text x="88" y="70" font-family="Georgia,serif" font-weight="bold" font-size="19" fill="#b3402e">A</text><path d="M105 82c-7-9-20-3-13 7 4 6 13 11 13 11s9-5 13-11c7-10-6-16-13-7z" fill="#b3402e"/></g>
+          <g transform="rotate(2 140 92)"><rect x="114" y="44" width="54" height="76" rx="8" fill="#fffaf0" stroke="#2a1c10" stroke-width="2.5"/><text x="124" y="66" font-family="Georgia,serif" font-weight="bold" font-size="19" fill="#2a1c10">K</text><path d="M141 76c-9 10-16 15-16 21 0 5 6 7 11 4-1 4-3 7-5 9h20c-2-2-4-5-5-9 5 3 11 1 11-4 0-6-7-11-16-21z" fill="#2a1c10"/></g>
+          <!-- the pot, centre -->
+          <path d="M196 62h72c0 30-15 48-36 48S196 92 196 62z" fill="#3b2416" stroke="#2a1c10" stroke-width="3"/>
+          <ellipse cx="232" cy="62" rx="36" ry="9" fill="#e9a13b" stroke="#2a1c10" stroke-width="3"/>
+          <circle cx="214" cy="56" r="9" fill="#f6c453" stroke="#9c620f" stroke-width="2.5"/>
+          <circle cx="234" cy="50" r="10" fill="#f6c453" stroke="#9c620f" stroke-width="2.5"/>
+          <circle cx="252" cy="57" r="8" fill="#f6c453" stroke="#9c620f" stroke-width="2.5"/>
+          <text x="234" y="55" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="12" fill="#9c620f">G</text>
+          <path d="M196 72c-12-2-18 6-13 13M268 72c12-2 18 6 13 13" fill="none" stroke="#2a1c10" stroke-width="4" stroke-linecap="round"/>
+          <!-- chip stacks, right -->
+          <g stroke="#2a1c10" stroke-width="2.5">
+            <ellipse cx="322" cy="104" rx="24" ry="8" fill="#b3402e"/><path d="M298 104v-9a24 8 0 0 0 48 0v9" fill="#b3402e"/><ellipse cx="322" cy="95" rx="24" ry="8" fill="#c94f3a"/>
+            <ellipse cx="322" cy="86" rx="24" ry="8" fill="#2f5d8a"/><path d="M298 86v-8a24 8 0 0 0 48 0v8" fill="#2f5d8a"/><ellipse cx="322" cy="78" rx="24" ry="8" fill="#3d71a5"/>
+          </g>
+          <ellipse cx="322" cy="78" rx="14" ry="4.5" fill="none" stroke="#fffaf0" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <g stroke="#2a1c10" stroke-width="2.5">
+            <ellipse cx="372" cy="108" rx="22" ry="7.5" fill="#e9a13b"/><path d="M350 108v-8a22 7.5 0 0 0 44 0v8" fill="#e9a13b"/><ellipse cx="372" cy="100" rx="22" ry="7.5" fill="#f6c453"/>
+          </g>
+          <ellipse cx="372" cy="100" rx="12" ry="4" fill="none" stroke="#2a1c10" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- candle -->
+          <rect x="414" y="76" width="17" height="34" rx="4" fill="#f6ead2" stroke="#2a1c10" stroke-width="2.5"/>
+          <path class="flame" d="M422 52c7 9 7 15 0 20-7-5-7-11 0-20z" fill="#e9a13b" stroke="#9c620f" stroke-width="2"/>
+          <path d="M422 62c3.5 4.5 3.5 7.5 0 10-3.5-2.5-3.5-5.5 0-10z" fill="#f6c453"/>
+          <!-- scattered coins -->
+          <circle cx="176" cy="112" r="7" fill="#f6c453" stroke="#9c620f" stroke-width="2"/>
+          <circle cx="292" cy="116" r="6" fill="#f6c453" stroke="#9c620f" stroke-width="2"/>
+        </svg>
+
+        <div class="board" aria-label="Example round">
+          <div class="board-inner">
+            <div class="pc-top"><h3>Friday round</h3><span class="pill open" id="hero-pill">Open</span></div>
+            <div class="pot-nums"><b id="hero-raised">1</b><span>of <span id="hero-target">2</span> GNOT in the pot</span></div>
+            <div class="chipbar" id="hero-chipbar" aria-hidden="true"></div>
+            <div class="pc-rows">
+              <div><span>Payee</span><b>Carol, the barkeep</b></div>
+              <div><span>At the table</span><b id="hero-contribs">1 contributor</b></div>
+              <div><span>Last call</span><b>in 60 minutes</b></div>
+              <div><span>If the target is missed</span><b>Full refund to all</b></div>
+            </div>
+            <div class="row">
+              <button class="btn amber" id="hero-chip">Chip in 1 GNOT</button>
+              <button class="btn cream" id="hero-reset">Reset</button>
+            </div>
+            <p class="hero-note">Live example. The same flow runs in the simulator and on chain.</p>
+          </div>
         </div>
-        <p class="hero-note" style="margin:14px 0 0">Live example. The same flow runs in the simulator and on chain.</p>
+      </div>
+    </div>
+    <div class="hero-foot"></div>
+  </div>
+
+  <div class="menu-wrap">
+    <div class="wrap">
+      <div class="menu-board" aria-label="Live demo round and house rules">
+        <div class="menu-head">
+          <span class="hand">chalked up tonight</span>
+          <h2>Tonight at RoundPot</h2>
+        </div>
+        <div class="menu-grid">
+          <div>
+            <h3>The live pot</h3>
+            <p>Demo round 0, "First round on the house", is open on Onyx testnet right now. Realm balance 2 GNOT, deployed at block height 1,787,218.</p>
+            <div class="live-pot-num">2 <span>of 5 GNOT raised</span></div>
+            <div class="chipbar" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <a class="btn amber" href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener">View the live realm</a>
+          </div>
+          <div>
+            <h3>House rules</h3>
+            <div class="menu-line"><span>Smallest pot<small>1,000,000 ugnot, enforced on chain</small></span><span class="dots"></span><b>1 GNOT</b></div>
+            <div class="menu-line"><span>Longest night<small>from the moment a round opens</small></span><span class="dots"></span><b>30 days</b></div>
+            <div class="menu-line"><span>Ways a round ends<small>open, paid, refunded, cancelled</small></span><span class="dots"></span><b>4 states</b></div>
+            <div class="menu-line"><span>The whole realm<small>one Gno realm, stdlib only</small></span><span class="dots"></span><b>349 lines</b></div>
+            <div class="menu-line"><span>House cut<small>the pot pays out or refunds in full</small></span><span class="dots"></span><b>none</b></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-
-  <div style="background:#fdf3df;border-bottom:1px solid var(--line)">
-    <div class="wrap" style="padding-top:18px;padding-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <div style="font-size:15px"><strong>Live on Onyx testnet.</strong> Demo round 0, "First round on the house", is open at <b>2 of 5 GNOT</b> raised. Realm balance 2 GNOT. Deployed at block height 1,787,218.</div>
-      <a class="btn small" href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener">View the live realm</a>
-    </div>
-  </div>
-  <div class="stats">
+  <section class="fan-section">
     <div class="wrap">
-      <div class="stat"><small>Minimum target</small><b>1 GNOT</b><span>1,000,000 ugnot, enforced on chain</span></div>
-      <div class="stat"><small>Longest round</small><b>30 days</b><span>43,200 minutes from creation</span></div>
-      <div class="stat"><small>Round states</small><b>4</b><span>Open, paid, refunded, cancelled</span></div>
-      <div class="stat"><small>Realm size</small><b>349 lines</b><span>One Gno realm, stdlib only</span></div>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <h2>All or nothing, by construction</h2>
+      <p class="kicker">house rules, three cards</p>
+      <h2>All or nothing, <span class="hand">by construction</span></h2>
       <p class="sub">A round either reaches its target before last call and pays the payee in the same transaction, or it does not, and every contribution goes back. There is no partial payout and no one holding the pot in between.</p>
-      <div class="grid3">
-        <div class="card"><div class="step-n">Step 1</div><h3>Open a round</h3><p>Set a title, a target in GNOT, a duration, and the payee who receives the pot. The round is open the moment the call lands.</p></div>
-        <div class="card"><div class="step-n">Step 2</div><h3>Anyone chips in</h3><p>Open amounts from anyone. No fixed share, no member list, no rotation. Repeat contributions from the same address merge into one entry.</p></div>
-        <div class="card"><div class="step-n">Step 3</div><h3>Paid, or refunded</h3><p>Cross the target and the whole pot pays out immediately. Miss it by last call and anyone can trigger full refunds to every contributor.</p></div>
+      <div class="fan">
+        <div class="card playing">
+          <div class="corner red">A<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.5 2 8.2 2 5 4.4 3 7.2 3c2 0 3.9 1.2 4.8 3 .9-1.8 2.8-3 4.8-3C19.6 3 22 5 22 8.2c0 3.3-3 6.8-10 12.8z" fill="#b3402e"/></svg></div>
+          <div class="step-n">first, open a round</div>
+          <h3>Set the pot</h3>
+          <p>Set a title, a target in GNOT, a duration, and the payee who receives the pot. The round is open the moment the call lands.</p>
+        </div>
+        <div class="card playing">
+          <div class="corner black">2<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 8 3 11 3 15a5 5 0 0 0 8 4c-.4 1.4-1.2 2.6-2.4 3h6.8c-1.2-.4-2-1.6-2.4-3a5 5 0 0 0 8-4c0-4-4-7-9-13z" fill="#2a1c10"/></svg></div>
+          <div class="step-n">then, anyone chips in</div>
+          <h3>Throw your chips in</h3>
+          <p>Open amounts from anyone. No fixed share, no member list, no rotation. Repeat contributions from the same address merge into one entry.</p>
+        </div>
+        <div class="card playing">
+          <div class="corner green">3<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 10-7 10L5 12z" fill="#1e4d38"/></svg></div>
+          <div class="step-n">at last call, it settles</div>
+          <h3>Paid, or refunded</h3>
+          <p>Cross the target and the whole pot pays out immediately. Miss it by last call and anyone can trigger full refunds to every contributor.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section>
     <div class="wrap">
+      <p class="kicker">check the deck yourself</p>
       <h2>Built to be checked</h2>
       <p class="sub">The realm is small on purpose. Every rule below is enforced in the contract, covered by tests, and readable in one sitting.</p>
-      <div class="grid2">
+      <div class="offset-grid">
         <div class="card"><h3>Payment proof, done properly</h3><p>Contributions are accepted only from direct user calls, and the amount is read from the send envelope that landed at the realm. The two checks together are the documented Gno pattern for verifying inbound coin payments.</p></div>
         <div class="card"><h3>Cancel cannot trap funds</h3><p>The creator can cancel only while a round is still empty. Once anyone has chipped in, the only exits are payout at the target or refunds after last call.</p></div>
         <div class="card"><h3>Refund needs no permission</h3><p>After last call, anyone may call Refund. Contributors do not wait on the creator, the payee, or an operator to get their GNOT back.</p></div>
         <div class="card"><h3>Tested end to end</h3><p>Six unit tests plus an end-to-end filetest walk the full money flow: contribute, payout, refund, and cancel, with exact balances asserted at each step.</p></div>
       </div>
-      <div class="row" style="margin-top:28px;max-width:520px">
+      <div class="row" style="margin-top:30px;max-width:540px">
         <a class="btn" href="#/app">Open the simulator</a>
         <a class="btn ghost" href="#/docs">Read the docs</a>
       </div>
@@ -244,11 +564,16 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
 
 <!-- ============ APP ============ -->
 <div class="page" id="page-app">
-  <section style="padding-top:44px">
+  <div class="app-hero">
     <div class="wrap">
-      <h2>RoundPot simulator</h2>
+      <p class="eyebrow">pull up a chair</p>
+      <h2>The RoundPot table</h2>
       <p class="sub">The exact state machine of the realm, running in your browser. Same validation, same transitions, same balances.</p>
-      <div class="sim-banner"><strong>Simulator.</strong> This page moves no real funds and needs no wallet. Balances below are play money so you can run a round from creation to payout or refund. The on-chain realm enforces the identical rules with real GNOT.</div>
+    </div>
+  </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sim-banner"><span class="hand">play money only:</span> <strong>this is a simulator.</strong> It moves no real funds and needs no wallet. Balances below are play money so you can run a round from creation to payout or refund. The on-chain realm enforces the identical rules with real GNOT.</div>
 
       <div class="app-grid">
         <div>
@@ -285,11 +610,11 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
             </div>
           </div>
 
-          <div class="card" style="margin-top:20px">
+          <div class="card chalk-ledger" style="margin-top:24px">
             <h3>Play balances</h3>
             <div class="ledger" id="ledger"></div>
             <div class="row" style="margin-top:16px">
-              <button class="btn ghost small" id="btn-reset">Reset simulator</button>
+              <button class="btn cream small" id="btn-reset">Reset simulator</button>
             </div>
             <p class="hint">Each person starts with 10 GNOT. The realm holds contributions until payout or refund, exactly like the contract.</p>
           </div>
@@ -309,11 +634,11 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
                 </select>
                 <input id="chip-amt" type="number" min="0.1" step="0.5" value="1" aria-label="Amount in GNOT">
               </div>
-              <div class="preset-row">
-                <button class="preset chip-preset" data-amt="0.5">0.5 GNOT</button>
-                <button class="preset chip-preset" data-amt="1">1 GNOT</button>
-                <button class="preset chip-preset" data-amt="2">2 GNOT</button>
-                <button class="preset chip-preset" data-amt="5">5 GNOT</button>
+              <div class="preset-row" role="group" aria-label="Chip amounts">
+                <button class="preset chip-preset" data-amt="0.5" aria-label="Set amount to 0.5 GNOT">0.5</button>
+                <button class="preset chip-preset" data-amt="1" aria-label="Set amount to 1 GNOT">1</button>
+                <button class="preset chip-preset" data-amt="2" aria-label="Set amount to 2 GNOT">2</button>
+                <button class="preset chip-preset" data-amt="5" aria-label="Set amount to 5 GNOT">5</button>
               </div>
               <div class="row" style="margin-top:18px">
                 <button class="btn amber" id="btn-chip">Chip in</button>
@@ -330,11 +655,11 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
             </div>
           </div>
 
-          <h3 style="margin:26px 0 14px">Rounds</h3>
+          <h3 style="margin:28px 0 14px;font-family:var(--display);font-weight:900;font-size:22px">Rounds on the table</h3>
           <div id="rounds"></div>
 
-          <h3 style="margin:26px 0 14px">Event log</h3>
-          <div class="log" id="log"></div>
+          <h3 style="margin:28px 0 14px;font-family:var(--display);font-weight:900;font-size:22px">Chalk tally: event log</h3>
+          <div class="log" id="log" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -343,28 +668,29 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
 
 <!-- ============ HOW ============ -->
 <div class="page" id="page-how">
-  <section style="padding-top:44px">
+  <section class="page-head">
     <div class="wrap">
+      <p class="kicker">house rules, in full</p>
       <h2>How RoundPot works</h2>
       <p class="sub">RoundPot is an assurance contract. Contributions only become a payment if the group reaches the threshold in time. Otherwise the money never really left.</p>
 
       <div class="grid3">
-        <div class="card"><div class="step-n">Open</div><h3>A round is a pot with rules</h3><p>Title, target, deadline, payee. The creator picks all four at creation and cannot change them afterwards. The target is at least 1 GNOT and the duration at most 30 days.</p></div>
-        <div class="card"><div class="step-n">Chip in</div><h3>Open amounts, anyone</h3><p>Each contribution arrives with the call itself. There is no allowance to approve and no fixed share to meet. Chip in once or five times; your entries merge.</p></div>
-        <div class="card"><div class="step-n">Settle</div><h3>One transaction decides</h3><p>The contribution that crosses the target pays the whole pot to the payee in that same transaction. If last call passes below target, a single Refund call returns every contribution.</p></div>
+        <div class="card playing"><div class="corner red">A</div><div class="step-n">open</div><h3>A round is a pot with rules</h3><p>Title, target, deadline, payee. The creator picks all four at creation and cannot change them afterwards. The target is at least 1 GNOT and the duration at most 30 days.</p></div>
+        <div class="card playing"><div class="corner black">2</div><div class="step-n">chip in</div><h3>Open amounts, anyone</h3><p>Each contribution arrives with the call itself. There is no allowance to approve and no fixed share to meet. Chip in once or five times; your entries merge.</p></div>
+        <div class="card playing"><div class="corner green">3</div><div class="step-n">settle</div><h3>One transaction decides</h3><p>The contribution that crosses the target pays the whole pot to the payee in that same transaction. If last call passes below target, a single Refund call returns every contribution.</p></div>
       </div>
 
-      <h2 style="margin-top:52px">The state machine</h2>
+      <h2 style="margin-top:56px">The state machine</h2>
       <p class="sub">Four states, three ways out of open, no way back. Every other call reverts with a specific reason.</p>
-      <table>
+      <div class="table-scroll"><table>
         <tr><th>From</th><th>Call</th><th>Condition</th><th>To</th><th>Money</th></tr>
         <tr><td><code>open</code></td><td><code>Contribute</code></td><td>Before last call, pot reaches target</td><td><code>paid</code></td><td>Whole pot to payee, immediately</td></tr>
         <tr><td><code>open</code></td><td><code>Contribute</code></td><td>Before last call, pot below target</td><td><code>open</code></td><td>Held by the realm</td></tr>
         <tr><td><code>open</code></td><td><code>Refund</code></td><td>At or after last call, target missed</td><td><code>refunded</code></td><td>Every contributor repaid in full</td></tr>
         <tr><td><code>open</code></td><td><code>Cancel</code></td><td>Creator only, zero contributions</td><td><code>cancelled</code></td><td>Nothing to move</td></tr>
-      </table>
+      </table></div>
 
-      <h2 style="margin-top:52px">What RoundPot is not</h2>
+      <h2 style="margin-top:56px">What RoundPot is not</h2>
       <div class="grid2">
         <div class="card"><h3>Not a rotating savings circle</h3><p>No fixed per-member share, no rotation order, no bidding for early payout. A round has one payee and one threshold, and then it is done.</p></div>
         <div class="card"><h3>Not an escrow tab</h3><p>No fixed participants and no one-to-one hold between two parties. Anyone can chip in, and the pot answers to the threshold, not to a counterparty.</p></div>
@@ -372,8 +698,8 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
         <div class="card"><h3>Not custodial</h3><p>Between contribution and settlement the GNOT sits in the realm, governed only by the rules above. No operator can redirect, delay, or skim the pot.</p></div>
       </div>
 
-      <div class="callout" style="margin-top:34px">
-        <p><strong>Try the exact flow.</strong> The simulator runs the same validation and transitions as the realm, including the failure cases: chipping in after last call, cancelling a round that already holds money, and refunding before the deadline. <a href="#/app">Open the simulator</a>.</p>
+      <div class="callout" style="margin-top:36px">
+        <p><span class="hand">try the exact flow:</span> the simulator runs the same validation and transitions as the realm, including the failure cases: chipping in after last call, cancelling a round that already holds money, and refunding before the deadline. <a href="#/app">Open the simulator</a>.</p>
       </div>
     </div>
   </section>
@@ -381,8 +707,9 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
 
 <!-- ============ DOCS ============ -->
 <div class="page" id="page-docs">
-  <section style="padding-top:44px">
+  <section class="page-head">
     <div class="wrap">
+      <p class="kicker">the rulebook</p>
       <h2>Docs</h2>
       <p class="sub">One realm, four calls that move state, four read-only views, and a gnoweb page. Amounts on chain are in ugnot, where 1 GNOT is 1,000,000 ugnot.</p>
 
@@ -391,19 +718,20 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
         <code id="realm-path">gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</code>
         <button class="btn ghost small" data-copy="realm-path">Copy</button>
       </div>
-      <p class="hint" style="margin:10px 0 30px">Onyx testnet, chain <code>onyx-1</code>. Browse it at <a href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener">onyx.testnets.gno.land</a> Source: <a href="https://github.com/dogsme/roundpot" target="_blank" rel="noopener">github.com/dogsme/roundpot</a>.</p>
+      <p class="hint" style="margin:10px 0 32px">Onyx testnet, chain <code>onyx-1</code>. Browse it at <a href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener">onyx.testnets.gno.land</a>. Source: <a href="https://github.com/dogsme/roundpot" target="_blank" rel="noopener">github.com/dogsme/roundpot</a>.</p>
 
       <h3>Deployment</h3>
-      <table>
+      <div class="table-scroll"><table>
         <tr><th>Item</th><th>Value</th></tr>
         <tr><td>Network</td><td>Onyx testnet, chain <code>onyx-1</code></td></tr>
         <tr><td>Deployed at block height</td><td>1,787,218</td></tr>
         <tr><td>Deploy transaction</td><td><code style="word-break:break-all">ad6b1abb0860621e0e0029b789ebffdb8abd263ce03f9f07a0dd1f834d603c38</code></td></tr>
         <tr><td>Demo round</td><td>Round 0, "First round on the house", open, 2 of 5 GNOT raised</td></tr>
         <tr><td>Realm balance</td><td>2 GNOT</td></tr>
-      </table>
-      <h3 style="margin-top:40px">Functions</h3>
-      <table>
+      </table></div>
+
+      <h3 style="margin-top:44px">Functions</h3>
+      <div class="table-scroll"><table>
         <tr><th>Function</th><th>What it does</th></tr>
         <tr><td><code>CreateRound(title, target, durationMinutes, payee)</code></td><td>Opens a round and returns its id. Title 1 to 64 safe chars, target at least 1 GNOT and at most 1,000,000 GNOT, duration 0 to 43,200 minutes.</td></tr>
         <tr><td><code>Contribute(id)</code></td><td>Payable. Send ugnot with the call. Reverts after last call or on a closed round. Pays the whole pot to the payee in the same transaction when the target is reached.</td></tr>
@@ -412,9 +740,9 @@ input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;borde
         <tr><td><code>RoundCount()</code>, <code>StatusOf(id)</code></td><td>How many rounds exist, and the status of one round: open, paid, refunded, cancelled, or unknown.</td></tr>
         <tr><td><code>ContributionOf(id, addr)</code>, <code>RoundInfo(id)</code></td><td>One address total in a round, and a one-line machine-readable round summary.</td></tr>
         <tr><td><code>Render(path)</code></td><td>gnoweb pages. Empty path lists rounds, <code>round/&lt;id&gt;</code> shows one round in detail.</td></tr>
-      </table>
+      </table></div>
 
-      <h3 style="margin-top:40px">Call it with gnokey</h3>
+      <h3 style="margin-top:44px">Call it with gnokey</h3>
       <p class="sub" style="margin-bottom:16px">All state-changing calls must come directly from a user account. The realm checks the caller and the send envelope together, following the effective-gno guidance for verifying inbound coin payments.</p>
       <pre><span class="cm"># Open a round: 2 GNOT target, 60 minutes, payee is the barkeep</span>
 gnokey maketx call \
@@ -442,18 +770,18 @@ gnokey maketx call \
   -gas-fee 1000000ugnot -gas-wanted 2000000 \
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
   &lt;your-key&gt;</pre>
-      <div class="row" style="margin-top:14px;max-width:420px">
+      <div class="row" style="margin-top:16px;max-width:440px">
         <button class="btn ghost small" data-copy-text="gnokey maketx call -pkgpath gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot -func Contribute -args 0 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443">Copy Contribute command</button>
       </div>
 
-      <h3 style="margin-top:40px">Run it locally</h3>
+      <h3 style="margin-top:44px">Run it locally</h3>
       <pre>git clone https://github.com/dogsme/roundpot
 cd roundpot/roundpot
 bash check.sh   <span class="cm"># gofmt-style check plus gno test: 6 unit tests and the filetest</span>
 gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8888</span></pre>
       <p class="hint" style="margin-top:12px">Toolchain: gno v1.8.1 with GNOROOT pointing at the matching source tree. The filetest walks payout, refund, and cancel with exact balance assertions.</p>
 
-      <h3 style="margin-top:40px">Safety notes</h3>
+      <h3 style="margin-top:44px">Safety notes</h3>
       <div class="grid2">
         <div class="card"><h3>Titles cannot break the page</h3><p>Titles render into the gnoweb markdown page, so creation rejects anything outside letters, digits, spaces, and a small punctuation set. No markup injection through a round title.</p></div>
         <div class="card"><h3>Balance reads stay cheap</h3><p>The render path reads a single denomination balance, so a stranger sending the realm a new coin type cannot inflate the cost of viewing the page.</p></div>
@@ -464,13 +792,14 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
 
 <!-- ============ ROADMAP ============ -->
 <div class="page" id="page-roadmap">
-  <section style="padding-top:44px">
+  <section class="page-head">
     <div class="wrap">
+      <p class="kicker">what is on next</p>
       <h2>Roadmap</h2>
       <p class="sub">RoundPot ships as one small realm first. Each next step keeps the all-or-nothing guarantee and adds reach around it, not exceptions inside it.</p>
       <div class="road">
         <div class="card">
-          <div class="tag">Now</div>
+          <div class="tag">tonight: now</div>
           <h3 style="margin-top:8px">The core pot</h3>
           <ul>
             <li>Threshold rounds with last-call deadlines on Onyx testnet</li>
@@ -480,7 +809,7 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
           </ul>
         </div>
         <div class="card">
-          <div class="tag">Next</div>
+          <div class="tag">next round</div>
           <h3 style="margin-top:8px">Wallet-native rounds</h3>
           <ul>
             <li>Connect a Gno wallet and chip in from the app page</li>
@@ -490,7 +819,7 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
           </ul>
         </div>
         <div class="card">
-          <div class="tag">Later</div>
+          <div class="tag">later still</div>
           <h3 style="margin-top:8px">Rounds everywhere</h3>
           <ul>
             <li>Embeddable pot widget for community pages</li>
@@ -500,8 +829,8 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
           </ul>
         </div>
       </div>
-      <div class="callout" style="margin-top:34px">
-        <p><strong>What will not change:</strong> no partial payouts, no operator custody, no cancel once money is in. If a feature needs an exception to those rules, it belongs in a different product.</p>
+      <div class="callout" style="margin-top:38px">
+        <p><span class="hand">what will not change:</span> no partial payouts, no operator custody, no cancel once money is in. If a feature needs an exception to those rules, it belongs in a different product.</p>
       </div>
     </div>
   </section>
@@ -509,12 +838,13 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
 
 <!-- ============ FAQ ============ -->
 <div class="page" id="page-faq">
-  <section style="padding-top:44px">
-    <div class="wrap" style="max-width:820px">
+  <section class="page-head">
+    <div class="wrap" style="max-width:840px">
+      <p class="kicker">asked at the bar</p>
       <h2>Frequently asked questions</h2>
       <p class="sub">The short version: hit the target and the payee gets the pot, miss it and everyone gets refunded.</p>
       <div id="faq-list"></div>
-      <div class="row" style="margin-top:26px;max-width:460px">
+      <div class="row" style="margin-top:28px;max-width:480px">
         <a class="btn" href="#/app">Try the simulator</a>
         <a class="btn ghost" href="#/docs">Read the docs</a>
       </div>
@@ -526,26 +856,25 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
 <footer>
   <div class="wrap">
     <div>
-      <div style="color:var(--paper);font-weight:800;font-size:16px;margin-bottom:6px">RoundPot</div>
+      <div class="foot-logo">Round<span>Pot</span></div>
       <div>Chip in for a round. Assurance contracts on Gno.land.</div>
-      <div class="mono" style="margin-top:8px;font-size:12px">gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</div>
+      <div class="mono" style="margin-top:10px;font-size:12px;word-break:break-all">gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</div>
     </div>
-    <nav>
+    <nav aria-label="Footer">
       <a href="#/app">App</a>
       <a href="#/how">How it works</a>
       <a href="#/docs">Docs</a>
       <a href="#/roadmap">Roadmap</a>
       <a href="#/faq">FAQ</a>
       <a href="https://github.com/dogsme/roundpot" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://onyx.testnets.gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot" target="_blank" rel="noopener">Live realm</a>
     </nav>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 "use strict";
-/* ---------- routing ---------- */
 var routes = {"": "home", "app": "app", "how": "how", "docs": "docs", "roadmap": "roadmap", "faq": "faq"};
 function route(){
   var h = location.hash.replace(/^#\/?/, "").split("?")[0];
@@ -554,12 +883,13 @@ function route(){
   document.getElementById("page-" + page).classList.add("on");
   document.querySelectorAll("#mainnav a").forEach(function(a){
     a.classList.toggle("active", a.getAttribute("data-route") === page);
+    if (a.getAttribute("data-route") === page) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 
-/* ---------- toast ---------- */
 var toastTimer = null;
 function toast(msg){
   var t = document.getElementById("toast");
@@ -568,8 +898,6 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
-
-/* ---------- copy buttons ---------- */
 document.querySelectorAll("[data-copy]").forEach(function(b){
   b.addEventListener("click", function(){
     var el = document.getElementById(b.getAttribute("data-copy"));
@@ -583,23 +911,28 @@ function copyText(text){
   if (navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){ toast("Copied to clipboard"); },
       function(){ toast("Copy failed, select the text manually"); });
-  } else {
-    toast("Clipboard unavailable in this browser");
-  }
+  } else toast("Clipboard unavailable in this browser");
 }
 
-/* ---------- hero example ---------- */
+/* hero pot: progress shown as a row of chips */
 var hero = {raised: 1, target: 2, contribs: 1, paid: false};
+function chipbar(el, raised, target){
+  var slots = 10, full = Math.round(Math.min(1, raised / target) * slots), html = "";
+  for (var i = 0; i < slots; i++) html += '<i class="' + (i < full ? "full" : "") + '"></i>';
+  el.innerHTML = html;
+}
 function renderHero(){
   document.getElementById("hero-raised").textContent = hero.raised;
   document.getElementById("hero-target").textContent = hero.target;
-  document.getElementById("hero-contribs").textContent = hero.contribs;
-  document.getElementById("hero-bar").style.width = Math.min(100, hero.raised / hero.target * 100) + "%";
+  document.getElementById("hero-contribs").textContent =
+    hero.contribs + (hero.contribs === 1 ? " contributor" : " contributors");
+  chipbar(document.getElementById("hero-chipbar"), hero.raised, hero.target);
   var pill = document.getElementById("hero-pill");
   pill.textContent = hero.paid ? "Paid" : "Open";
   pill.className = "pill " + (hero.paid ? "paid" : "open");
-  document.getElementById("hero-chip").disabled = hero.paid;
-  document.getElementById("hero-chip").textContent = hero.paid ? "Pot paid to Carol" : "Chip in 1 GNOT";
+  var chip = document.getElementById("hero-chip");
+  chip.disabled = hero.paid;
+  chip.textContent = hero.paid ? "Pot paid to Carol" : "Chip in 1 GNOT";
 }
 document.getElementById("hero-chip").addEventListener("click", function(){
   if (hero.paid) return;
@@ -612,50 +945,33 @@ document.getElementById("hero-chip").addEventListener("click", function(){
 });
 document.getElementById("hero-reset").addEventListener("click", function(){
   hero = {raised: 1, target: 2, contribs: 1, paid: false};
-  renderHero();
-  toast("Example round reset");
+  renderHero(); toast("Example round reset");
 });
 renderHero();
 
-/* ---------- simulator: faithful port of the realm rules ---------- */
-var ONE = 1000000;               // ugnot per GNOT
-var MIN_TARGET = 1 * ONE;
-var MAX_TARGET = 1000000000000;  // 1,000,000 GNOT in ugnot
-var MAX_DURATION = 43200;        // minutes
+/* simulator: faithful port of the realm rules */
+var ONE = 1000000, MIN_TARGET = 1 * ONE, MAX_TARGET = 1000000000000, MAX_DURATION = 43200;
 var PEOPLE = ["Alice", "Bob", "Carol"];
-
 var sim;
 function freshSim(){
-  sim = {
-    nowMin: 0,
-    balances: {Alice: 10 * ONE, Bob: 10 * ONE, Carol: 10 * ONE},
-    realm: 0,
-    rounds: [],
-    selected: -1
-  };
+  sim = {nowMin: 0, balances: {Alice: 10 * ONE, Bob: 10 * ONE, Carol: 10 * ONE},
+         realm: 0, rounds: [], selected: -1};
 }
 function fmt(ugnot){
   var whole = Math.floor(ugnot / ONE), frac = ugnot % ONE;
   if (frac === 0) return whole + " GNOT";
   var s = String(frac);
   while (s.length < 6) s = "0" + s;
-  s = s.replace(/0+$/, "");
-  return whole + "." + s + " GNOT";
+  return whole + "." + s.replace(/0+$/, "") + " GNOT";
 }
-function validTitle(t){
-  if (t.length < 1 || t.length > 64) return false;
-  return /^[A-Za-z0-9 .,!?&'-]+$/.test(t);
-}
+function validTitle(t){ return t.length >= 1 && t.length <= 64 && /^[A-Za-z0-9 .,!?&'-]+$/.test(t); }
 function log(msg, cls){
-  var el = document.getElementById("log");
-  var line = document.createElement("div");
+  var el = document.getElementById("log"), line = document.createElement("div");
   if (cls) line.className = cls;
   line.textContent = msg;
-  el.appendChild(line);
-  el.scrollTop = el.scrollHeight;
+  el.appendChild(line); el.scrollTop = el.scrollHeight;
 }
 function fail(msg){ log("revert: " + msg, "err"); toast(msg); }
-
 function createRound(creator, title, targetGNOT, durationMin, payee){
   if (!validTitle(title)) return fail("CreateRound: title must be 1-64 chars of letters, digits, spaces and .,!?&-'");
   var target = Math.round(targetGNOT * ONE);
@@ -664,11 +980,8 @@ function createRound(creator, title, targetGNOT, durationMin, payee){
   if (!(durationMin >= 0 && durationMin <= MAX_DURATION)) return fail("CreateRound: duration must be 0-43200 minutes");
   if (!payee) return fail("CreateRound: payee address required");
   var id = sim.rounds.length;
-  sim.rounds.push({
-    id: id, title: title, creator: creator, payee: payee,
-    target: target, raised: 0, deadlineMin: sim.nowMin + durationMin,
-    status: "open", contribs: {}
-  });
+  sim.rounds.push({id: id, title: title, creator: creator, payee: payee, target: target,
+    raised: 0, deadlineMin: sim.nowMin + durationMin, status: "open", contribs: {}});
   sim.selected = id;
   log(creator + " created round " + id + ": \"" + title + "\", target " + fmt(target) +
       ", last call at minute " + (sim.nowMin + durationMin) + ", payee " + payee, "ok");
@@ -682,14 +995,11 @@ function contribute(who, id, amountGNOT){
   if (r.status !== "open") return fail("Contribute: round is not open");
   if (sim.nowMin >= r.deadlineMin) return fail("Contribute: round has passed last call");
   if (sim.balances[who] < sent) return fail(who + " has only " + fmt(sim.balances[who]) + " in the simulator");
-  sim.balances[who] -= sent;
-  sim.realm += sent;
+  sim.balances[who] -= sent; sim.realm += sent;
   r.contribs[who] = (r.contribs[who] || 0) + sent;
   r.raised += sent;
   if (r.raised >= r.target){
-    sim.realm -= r.raised;
-    sim.balances[r.payee] += r.raised;
-    r.status = "paid";
+    sim.realm -= r.raised; sim.balances[r.payee] += r.raised; r.status = "paid";
     log(who + " chipped in " + fmt(sent) + " to round " + id + " -> paid: round reached its target, pot of " +
         fmt(r.raised) + " sent to " + r.payee, "ok");
     toast("Target reached. Pot paid to " + r.payee + ".");
@@ -706,8 +1016,7 @@ function refund(who, id){
   if (sim.nowMin < r.deadlineMin) return fail("Refund: round has not reached last call yet");
   if (r.raised >= r.target) return fail("Refund: round reached its target, nothing to refund");
   Object.keys(r.contribs).forEach(function(addr){
-    sim.realm -= r.contribs[addr];
-    sim.balances[addr] += r.contribs[addr];
+    sim.realm -= r.contribs[addr]; sim.balances[addr] += r.contribs[addr];
     log("  refunded " + fmt(r.contribs[addr]) + " to " + addr, "dim");
   });
   r.status = "refunded";
@@ -725,9 +1034,12 @@ function cancel(who, id){
   log(who + " cancelled empty round " + id + " -> cancelled", "ok");
   renderSim();
 }
-
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, function(c){
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+  });
+}
 function renderSim(){
-  /* ledger */
   var led = document.getElementById("ledger");
   led.innerHTML = "";
   PEOPLE.forEach(function(p){
@@ -739,14 +1051,12 @@ function renderSim(){
   rd.innerHTML = "<span>Realm (holds open pots)</span><b>" + fmt(sim.realm) + "</b>";
   led.appendChild(rd);
 
-  /* rounds list */
   var box = document.getElementById("rounds");
   box.innerHTML = "";
   if (sim.rounds.length === 0){
-    box.innerHTML = '<div class="empty">No rounds yet. Create one with the form, or load a preset.</div>';
+    box.innerHTML = '<div class="empty"><span class="hand">the table is empty</span>No rounds yet. Create one with the form, or load a preset.</div>';
   }
   sim.rounds.forEach(function(r){
-    var pct = Math.min(100, r.raised / r.target * 100);
     var names = Object.keys(r.contribs);
     var contribText = names.length
       ? names.map(function(n){ return n + " " + fmt(r.contribs[n]); }).join(", ")
@@ -758,14 +1068,16 @@ function renderSim(){
     item.className = "round-item" + (r.id === sim.selected ? " sel" : "");
     item.setAttribute("role", "button");
     item.setAttribute("tabindex", "0");
+    item.setAttribute("aria-label", "Select round " + r.id + ": " + r.title);
     item.innerHTML =
       '<div class="ri-top"><h3>Round ' + r.id + ": " + escapeHtml(r.title) + '</h3>' +
       '<span class="pill light ' + r.status + '">' + r.status + "</span></div>" +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="chipbar" data-chipbar aria-hidden="true"></div>' +
       '<div class="ri-meta"><span><b>' + fmt(r.raised) + "</b> of " + fmt(r.target) + "</span>" +
       "<span>Payee: " + r.payee + "</span><span>Creator: " + r.creator + "</span>" +
       "<span>" + clock + "</span></div>" +
       '<div class="ri-meta" style="margin-top:6px"><span>Contributors: ' + contribText + "</span></div>";
+    chipbar(item.querySelector("[data-chipbar]"), r.raised, r.target);
     item.addEventListener("click", function(){ sim.selected = r.id; renderSim(); });
     item.addEventListener("keydown", function(e){
       if (e.key === "Enter" || e.key === " "){ e.preventDefault(); sim.selected = r.id; renderSim(); }
@@ -773,9 +1085,7 @@ function renderSim(){
     box.appendChild(item);
   });
 
-  /* action card */
-  var r = sim.rounds[sim.selected];
-  var body = document.getElementById("action-body");
+  var r = sim.rounds[sim.selected], body = document.getElementById("action-body");
   if (!r){
     document.getElementById("action-title").textContent = "No round selected";
     document.getElementById("action-sub").textContent = "Create a round, or load a preset, then chip in.";
@@ -790,20 +1100,12 @@ function renderSim(){
       "Simulator clock: minute " + sim.nowMin + ". This round last call: minute " + r.deadlineMin + ".";
   }
 }
-function escapeHtml(s){
-  return s.replace(/[&<>"']/g, function(c){
-    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
-  });
-}
-
 document.getElementById("btn-create").addEventListener("click", function(){
-  createRound(
-    document.getElementById("f-creator").value,
+  createRound(document.getElementById("f-creator").value,
     document.getElementById("f-title").value.trim(),
     parseFloat(document.getElementById("f-target").value),
     parseInt(document.getElementById("f-duration").value, 10),
-    document.getElementById("f-payee").value
-  );
+    document.getElementById("f-payee").value);
 });
 document.getElementById("preset-friday").addEventListener("click", function(){
   document.getElementById("f-title").value = "Friday round";
@@ -828,6 +1130,7 @@ document.getElementById("btn-chip").addEventListener("click", function(){
 document.querySelectorAll(".chip-preset").forEach(function(b){
   b.addEventListener("click", function(){
     document.getElementById("chip-amt").value = b.getAttribute("data-amt");
+    toast("Amount set to " + b.getAttribute("data-amt") + " GNOT");
   });
 });
 document.getElementById("btn-refund").addEventListener("click", function(){
@@ -853,16 +1156,13 @@ document.getElementById("btn-reset").addEventListener("click", function(){
   freshSim();
   document.getElementById("log").innerHTML = "";
   log("simulator reset: Alice, Bob and Carol hold 10 GNOT each", "dim");
-  renderSim();
-  toast("Simulator reset");
+  renderSim(); toast("Simulator reset");
 });
-
 freshSim();
 log("simulator ready: Alice, Bob and Carol hold 10 GNOT each", "dim");
 log("tip: load the Friday round preset, chip in 1 as Alice, then 1 as Bob", "dim");
 renderSim();
 
-/* ---------- faq ---------- */
 var faqs = [
   ["What happens if the target is reached early?",
    "The pot pays out in the same transaction as the contribution that crosses the target. The round closes as paid and accepts no further contributions."],
@@ -887,19 +1187,18 @@ faqs.forEach(function(pair, i){
   item.className = "faq-item" + (i === 0 ? " open" : "");
   var q = document.createElement("button");
   q.className = "faq-q";
-  q.innerHTML = "<span>" + pair[0] + '</span><span>' + (i === 0 ? "−" : "+") + "</span>";
+  q.setAttribute("aria-expanded", i === 0 ? "true" : "false");
+  q.innerHTML = "<span>" + pair[0] + '</span><span class="mark">' + (i === 0 ? "−" : "+") + "</span>";
   var a = document.createElement("div");
   a.className = "faq-a";
   a.textContent = pair[1];
   q.addEventListener("click", function(){
     var open = item.classList.toggle("open");
-    q.querySelector("span:last-child").textContent = open ? "−" : "+";
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+    q.querySelector(".mark").textContent = open ? "−" : "+";
   });
-  item.appendChild(q);
-  item.appendChild(a);
-  faqBox.appendChild(item);
+  item.appendChild(q); item.appendChild(a); faqBox.appendChild(item);
 });
-
 route();
 </script>
 </body>
