@@ -23,7 +23,7 @@
 :root{
   --felt:#17402e; --felt2:#1e4d38; --felt-deep:#102e21;
   --wood:#3b2416; --wood2:#54341d; --wood3:#6f4827;
-  --amber:#e9a13b; --amber2:#f6c453; --amber-d:#9c620f;
+  --amber:#e9a13b; --amber2:#f6c453; --amber-d:#855207;
   --cream:#f6ead2; --paper:#fbf3df; --card:#fffaf0;
   --ink:#2a1c10; --muted:#6f5b43; --line:#e0cda6;
   --red:#b3402e; --blue:#2f5d8a; --chalk:#fbf6e9;
@@ -33,7 +33,8 @@
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--amber-d)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -62,7 +63,7 @@ header{position:sticky;top:0;z-index:30;background:var(--wood);border-bottom:4px
 .btn.amber:hover{background:var(--amber2)}
 .btn.cream{background:var(--cream);color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:0 4px 0 rgba(42,28,16,.35)}
-.btn.small{padding:8px 16px;font-size:13.5px;box-shadow:0 3px 0 var(--ink)}
+.btn.small{min-height:44px;padding:10px 18px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 .page{display:none}
@@ -79,8 +80,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(42px,6.2vw,68px);l
 h1 .hl{color:var(--amber);font-style:italic;position:relative;white-space:nowrap}
 h1 .hl svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22em}
 .lede{font-size:18px;color:#e6d7b8;max-width:33em;margin:0 0 30px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-note{font-size:13px;color:#b9c9b4;margin-top:20px;font-family:var(--mono);word-break:break-all}
+.hero-note{font-size:13.5px;color:#c4d6bd;margin-top:20px;font-family:var(--mono);overflow-wrap:anywhere;line-height:1.6}
 .chalk-note{font-family:var(--hand);font-size:23px;color:#d9e6d2;transform:rotate(-1deg);display:inline-block;margin-top:14px}
 
 /* chalkboard pot card, hung over the table */
@@ -92,7 +92,7 @@ h1 .hl svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22e
 .board-inner{border:2px dashed rgba(251,246,233,.4);border-radius:10px;padding:18px 20px}
 .pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .board h3{margin:0;font-family:var(--hand);font-size:34px;font-weight:700;color:var(--chalk);line-height:1}
-.pill{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2px solid}
+.pill{font-family:var(--mono);font-size:12px;white-space:nowrap;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2px solid}
 .pill.open{color:var(--ink);background:var(--amber);border-color:var(--amber)}
 .pill.paid{color:#dff3e4;background:#256b45;border-color:#3f9a68}
 .pill.refunded,.pill.cancelled{color:#fbe3da;background:#7c2d1e;border-color:#b3402e}
@@ -104,28 +104,12 @@ h1 .hl svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22e
 .chipbar i{flex:1;height:22px;border-radius:999px;border:2px dashed rgba(251,246,233,.45);position:relative}
 .chipbar i.full{background:var(--amber);border:2px solid var(--amber2)}
 .chipbar i.full:after{content:"";position:absolute;inset:4px;border-radius:999px;border:2px dashed rgba(42,28,16,.55)}
-.pc-rows{font-size:14.5px;color:#cfe0cb}
+.pc-rows{font-size:15px;color:#d7e6d2}
 .pc-rows div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px dashed rgba(251,246,233,.28)}
-.pc-rows b{color:var(--chalk);font-variant-numeric:tabular-nums;text-align:right}
+.pc-rows b{color:var(--chalk);font-variant-numeric:tabular-nums;text-align:right;max-width:56%}
 .board .row{margin-top:18px}
-.board .hero-note{color:#9db8a2;margin:14px 0 0;font-size:12.5px}
+.board .hero-note{color:#b7cfb2;margin:14px 0 0;font-size:13.5px}
 .table-scene{display:block;width:100%;height:auto;margin:2px auto 6px}
-
-/* ---------- live ticket strip ---------- */
-.ticket{background:var(--amber);color:var(--ink);border-bottom:3px solid var(--ink)}
-.ticket .wrap{padding-top:16px;padding-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.ticket p{margin:0;font-size:15.5px;max-width:46em}
-.ticket .stamp{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  border:2px solid var(--ink);border-radius:6px;padding:3px 8px;transform:rotate(-2deg);display:inline-block;margin-right:10px;background:var(--cream)}
-
-/* ---------- stats: chalk tally board ---------- */
-.stats{background:var(--felt-deep);color:var(--cream)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:8px;padding-bottom:8px}
-.stat{padding:24px 22px;border-left:2px dashed rgba(251,246,233,.25)}
-.stat:first-child{border-left:none;padding-left:0}
-.stat small{display:block;font-family:var(--hand);font-size:21px;color:var(--amber2);margin-bottom:2px}
-.stat b{display:block;font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--chalk);line-height:1.1}
-.stat span{font-size:13.5px;color:#b9c9b4}
 
 /* ---------- sections and playing cards ---------- */
 section{padding:68px 0}
@@ -147,16 +131,16 @@ h2 .hand{font-family:var(--hand);font-weight:700;color:var(--amber-d);font-size:
 .corner svg{display:block;margin:3px auto 0}
 .corner.red{color:var(--red)} .corner.black{color:var(--ink)} .corner.green{color:var(--felt2)}
 .playing .step-n{font-family:var(--hand);font-size:24px;font-weight:700;color:var(--amber-d);margin:26px 0 4px}
-.chip-stack{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 code,.mono{font-family:var(--mono);font-size:.92em}
 pre{background:var(--felt-deep);color:#e9dfc4;border:2px solid var(--ink);border-radius:16px;padding:20px;overflow-x:auto;
-  font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:0;box-shadow:0 5px 0 rgba(42,28,16,.85)}
+  font-family:var(--mono);font-size:14px;line-height:1.65;margin:0;box-shadow:0 5px 0 rgba(42,28,16,.85)}
 pre .cm{color:#93a98e}
 .table-scroll{overflow-x:auto;border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 rgba(42,28,16,.85);background:var(--card)}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;background:var(--card)}
 th,td{text-align:left;padding:13px 16px;border-bottom:1.5px dashed var(--line);vertical-align:top}
-th{background:var(--felt);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+th{background:var(--felt);color:var(--cream);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 tr:last-child td{border-bottom:none}
+td code{overflow-wrap:anywhere}
 .callout{border:2px solid var(--ink);background:#fdeecb;padding:20px 24px;border-radius:16px;font-size:15.5px;box-shadow:0 5px 0 rgba(42,28,16,.85);position:relative}
 .callout p{margin:0}
 .callout .hand{font-family:var(--hand);font-size:24px;font-weight:700;color:var(--amber-d)}
@@ -181,12 +165,12 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap;align-content:flex-start}
   font-size:14.5px;margin:-86px 0 26px;box-shadow:0 5px 0 rgba(42,28,16,.85);position:relative;z-index:2}
 .sim-banner .hand{font-family:var(--hand);font-size:23px;font-weight:700;color:var(--amber-d)}
 .app-grid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
-label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+label{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 label:first-child{margin-top:0}
-input,select{width:100%;padding:11px 13px;border:2px solid var(--ink);border-radius:12px;font-size:15px;
+input,select{width:100%;min-height:48px;padding:12px 13px;border:2px solid var(--ink);border-radius:12px;font-size:16px;
   font-family:var(--sans);background:#fff;color:var(--ink)}
 input:focus,select:focus{outline:3px solid var(--amber);outline-offset:1px}
-.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.hint{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:5px}
 .round-item{border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:20px;margin-bottom:16px;
   cursor:pointer;box-shadow:0 4px 0 rgba(42,28,16,.85);position:relative}
 .round-item.sel{box-shadow:0 4px 0 var(--amber-d),0 0 0 3px var(--amber)}
@@ -204,18 +188,18 @@ input:focus,select:focus{outline:3px solid var(--amber);outline-offset:1px}
 .chalk-ledger{background:#20302a;border:8px solid var(--wood2);border-radius:16px;color:#cfe0cb;box-shadow:0 6px 0 rgba(42,28,16,.85)}
 .chalk-ledger h3{color:var(--chalk);font-family:var(--hand);font-size:30px}
 .chalk-ledger .ledger div{border-bottom-color:rgba(251,246,233,.28)}
-.chalk-ledger .hint{color:#9db8a2}
-.log{font-family:var(--mono);font-size:12.8px;background:#20302a;color:#e9dfc4;border:8px solid var(--wood2);
+.chalk-ledger .hint{color:#b7cfb2}
+.log{font-family:var(--mono);font-size:13.5px;background:#20302a;color:#e9dfc4;border:8px solid var(--wood2);
   border-radius:16px;padding:16px 18px;max-height:280px;overflow-y:auto;line-height:1.7;box-shadow:0 6px 0 rgba(42,28,16,.85)}
 .log .ok{color:#8fd6a8}.log .err{color:#f0a08d}.log .dim{color:#93a98e}
 .empty{border:2.5px dashed #c9b48c;border-radius:18px;padding:38px 24px;text-align:center;color:var(--muted);background:var(--card)}
 .empty .hand{font-family:var(--hand);font-size:27px;font-weight:700;color:var(--amber-d);display:block}
 .chip-row{display:grid;grid-template-columns:1fr 130px;gap:10px}
 .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.preset{font-family:var(--mono);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+.preset{font-family:var(--mono);font-size:13.5px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:999px;
   border:2px solid var(--ink);background:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(42,28,16,.85)}
 .preset:hover{background:#fdeecb}
-.chip-preset{width:64px;height:64px;border-radius:50%;padding:0;font-size:12px;position:relative;background:var(--red);color:#fff}
+.chip-preset{width:64px;height:64px;border-radius:50%;padding:0;font-size:14px;position:relative;background:var(--red);color:#fff}
 .chip-preset:nth-child(2){background:var(--blue)}
 .chip-preset:nth-child(3){background:var(--felt2)}
 .chip-preset:nth-child(4){background:var(--ink)}
@@ -250,13 +234,14 @@ input:focus,select:focus{outline:3px solid var(--amber);outline-offset:1px}
 .copy-row code{flex:1;min-width:240px;background:var(--felt-deep);color:#e9dfc4;border:2px solid var(--ink);
   border-radius:12px;padding:12px 14px;overflow-x:auto;white-space:nowrap;font-size:13px}
 .page-head{padding:52px 0 0}
+.subhead{margin:44px 0 14px;font-family:var(--display);font-weight:900;font-size:22px}
+.mt-row{margin-top:16px}
+section,.page-head{scroll-margin-top:84px}
 .kicker{font-family:var(--hand);font-size:26px;font-weight:700;color:var(--amber-d);transform:rotate(-1.2deg);display:inline-block;margin:0 0 4px}
 @media(max-width:900px){
   .hero .wrap{grid-template-columns:1fr;padding:42px 20px 52px;gap:44px}
   .grid3,.grid2,.road{grid-template-columns:1fr}
   .playing:nth-child(2){transform:rotate(.5deg)}
-  .stats .wrap{grid-template-columns:repeat(2,1fr)}
-  .stat{border-left:none;padding:18px 10px}
   .app-grid{grid-template-columns:1fr}
   .nav nav{margin-left:0}
   section{padding:46px 0}
@@ -267,21 +252,20 @@ input:focus,select:focus{outline:3px solid var(--amber);outline-offset:1px}
   *{transition:none!important;scroll-behavior:auto!important}
 }
 
-/* ===== COMPOSITION: tavern tabletop, not nav+hero+stats template ===== */
+/* ===== tavern tabletop composition ===== */
 /* hanging-sign navigation on a wood beam */
 header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .nav{min-height:58px;position:relative}
 .logo{position:relative;background:var(--cream);color:var(--ink);border:3px solid var(--ink);
   border-radius:14px;padding:7px 16px 9px 10px;box-shadow:0 6px 0 rgba(0,0,0,.35);
-  transform-origin:50% -18px;animation:sway 7s ease-in-out infinite;margin-top:16px;margin-bottom:-26px;z-index:5}
+  transform:rotate(-1deg);margin-top:16px;margin-bottom:-26px;z-index:5}
 .logo:before,.logo:after{content:"";position:absolute;top:-19px;width:3px;height:19px;background:#c9a86a}
 .logo:before{left:26px;transform:rotate(7deg)}
 .logo:after{right:26px;transform:rotate(-7deg)}
 .logo .pot-word{color:var(--amber-d)}
-@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
 .nav nav{align-items:flex-start}
 .nav nav a{position:relative;background:var(--wood2);border:2px solid rgba(0,0,0,.45);border-radius:4px 4px 12px 12px;
-  padding:14px 13px 8px;margin-top:-8px;transform-origin:50% 0}
+  padding:16px 14px 10px;margin-top:-8px;transform-origin:50% 0;display:inline-flex;align-items:center;min-height:48px;white-space:nowrap}
 .nav nav a:before{content:"";position:absolute;top:0;left:50%;width:2px;height:9px;background:#c9a86a}
 .nav nav a:nth-child(odd){transform:rotate(-1.6deg)}
 .nav nav a:nth-child(even){transform:rotate(1.4deg) translateY(3px)}
@@ -290,29 +274,27 @@ header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 
 /* hero: sign headline over a table, pot centre stage */
 .hero .wrap{display:block;text-align:center;padding:76px 20px 0}
-.hero h1{font-size:clamp(48px,7.6vw,92px);max-width:12.5em;margin-left:auto;margin-right:auto}
+.hero h1{font-size:clamp(40px,7.6vw,92px);text-wrap:balance;max-width:12.5em;margin-left:auto;margin-right:auto}
 .hero .lede{margin-left:auto;margin-right:auto;max-width:38em}
 .hero-note{max-width:44em;margin-left:auto;margin-right:auto}
-.stage{position:relative;max-width:1020px;margin:26px auto 0;min-height:560px;text-align:left}
-.tabletop{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(980px,104%);
+.stage{position:relative;max-width:1020px;margin:26px auto 0;min-height:590px;text-align:left}
+.tabletop{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(980px,100%);
   height:330px;border-radius:50%;background:var(--felt2);border:26px solid var(--wood2);
   box-shadow:0 22px 0 rgba(0,0,0,.28),inset 0 0 0 3px rgba(251,246,233,.18)}
 .tabletop:after{content:"";position:absolute;inset:34px 70px;border-radius:50%;border:2.5px dashed rgba(251,246,233,.35)}
-.stage .table-scene{position:absolute;left:50%;top:-6px;transform:translateX(-58%);width:min(620px,88%);z-index:2}
-.stage .board{position:absolute;right:-6px;bottom:44px;width:368px;z-index:4}
+.stage .table-scene{position:absolute;left:37%;top:6px;transform:translateX(-50%);width:min(500px,54%);z-index:2}
+.stage .board{position:absolute;right:0;bottom:40px;width:360px;z-index:4}
 .seat-cta{position:absolute;left:0;bottom:64px;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .seat-cta .btn{font-size:16.5px;padding:15px 26px}
-.seat-cta .btn:nth-child(1){transform:rotate(-2deg)}
-.seat-cta .btn:nth-child(2){transform:rotate(1.5deg);margin-left:26px}
-.seat-cta .btn:hover{transform:rotate(0) translateY(2px)}
+.seat-cta .btn:nth-child(2){margin-left:26px}
 .seat-cta .chalk-note{margin:2px 0 0 8px}
-.lantern{position:absolute;top:-34px;z-index:1;transform-origin:50% 0;animation:sway 9s ease-in-out infinite}
-.lantern.l{left:2%}.lantern.r{right:2%;animation-delay:-4s}
+.lantern{position:absolute;top:-34px;z-index:1}
+.lantern.l{left:2%}.lantern.r{right:2%}
 .flame{transform-origin:center;animation:flick 1.6s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1)}45%{transform:scale(1.07,.94)}70%{transform:scale(.96,1.05)}}
 .hero-foot{height:54px}
 
-/* live pot + house rules: one chalkboard menu, no ticket/stats strips */
+/* live pot + house rules: one chalkboard menu */
 .menu-wrap{padding:64px 0 8px}
 .menu-board{background:#20302a;border:12px solid var(--wood2);border-radius:20px;color:#cfe0cb;
   box-shadow:0 12px 0 rgba(42,28,16,.85);padding:34px 38px;transform:rotate(-.4deg);position:relative}
@@ -324,11 +306,12 @@ header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .menu-head h2{color:var(--chalk);margin:0;font-size:clamp(30px,4vw,44px)}
 .menu-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px}
 .menu-board h3{font-family:var(--hand);font-size:32px;color:var(--chalk);margin:0 0 12px}
-.menu-board p{margin:0 0 16px;font-size:15.5px}
-.menu-line{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:15.5px}
-.menu-line .dots{flex:1;border-bottom:2.5px dotted rgba(251,246,233,.45);transform:translateY(-4px)}
+.menu-board p{margin:0 0 16px;font-size:16px;color:#d7e6d2}
+.menu-line{display:flex;align-items:baseline;gap:10px;padding:10px 0;font-size:16px;color:#d7e6d2}
+.menu-line>span:first-child{min-width:0}
+.menu-line .dots{flex:1;min-width:18px;border-bottom:2.5px dotted rgba(251,246,233,.45);transform:translateY(-4px)}
 .menu-line b{color:var(--chalk);font-family:var(--display);font-weight:900;font-size:19px;white-space:nowrap}
-.menu-line small{display:block;color:#9db8a2;font-size:12.5px}
+.menu-line small{display:block;color:#b7cfb2;font-size:13.5px;margin-top:2px}
 .live-pot-num{font-family:var(--display);font-weight:900;font-size:58px;color:var(--chalk);line-height:1}
 .live-pot-num span{font-size:19px;color:var(--amber2)}
 
@@ -338,56 +321,87 @@ header{border-bottom:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .fan-section h2{color:var(--chalk)}
 .fan-section .sub{color:#cfe0cb}
 .fan-section .kicker{color:var(--amber2)}
-.fan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:980px;margin:54px auto 10px}
+.fan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:48px auto 10px}
 .fan .playing{color:var(--ink);min-height:300px}
-.fan .playing:nth-child(1){transform:rotate(-6deg) translateY(22px);z-index:1}
+.fan .playing:nth-child(1){transform:rotate(-3deg) translateY(14px);z-index:1}
 .fan .playing:nth-child(2){transform:rotate(0) translateY(-16px);z-index:3}
-.fan .playing:nth-child(3){transform:rotate(6deg) translateY(22px);z-index:2}
-.fan .playing:hover{transform:rotate(0) translateY(-26px);z-index:5}
+.fan .playing:nth-child(3){transform:rotate(3deg) translateY(14px);z-index:2}
+.fan .playing:hover{transform:rotate(0) translateY(-8px);z-index:5}
 
 /* checked section: asymmetric offset rhythm */
 .offset-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
-.offset-grid .card:nth-child(2){transform:translateY(34px) rotate(.7deg)}
+.offset-grid .card:nth-child(2){transform:translateY(16px) rotate(.5deg)}
 .offset-grid .card:nth-child(3){transform:rotate(-.6deg)}
-.offset-grid .card:nth-child(4){transform:translateY(34px)}
+.offset-grid .card:nth-child(4){transform:translateY(16px)}
+.offset-grid{margin-bottom:16px}
 
 /* subpage heads: hanging wooden signs */
-.page-head .wrap>h2{display:inline-block;background:var(--wood);color:var(--cream);border:3px solid var(--ink);
+.page-head .wrap>h2{display:inline-block;max-width:100%;background:var(--wood);color:var(--cream);border:3px solid var(--ink);
   border-radius:14px;padding:12px 26px 14px;box-shadow:0 7px 0 rgba(42,28,16,.85);transform:rotate(-1deg);margin-bottom:26px}
 .page-head .kicker{display:block;margin-bottom:14px}
-.app-hero h2{display:inline-block;background:var(--wood);border:3px solid var(--ink);border-radius:14px;
+.app-hero h2{display:inline-block;max-width:100%;background:var(--wood);border:3px solid var(--ink);border-radius:14px;
   padding:12px 26px 14px;box-shadow:0 7px 0 rgba(0,0,0,.4);transform:rotate(-1deg)}
 .app-hero .eyebrow{display:block}
 
 /* footer: centred hanging sign, tag nav */
 footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:20px}
 footer nav{justify-content:center}
-footer nav a{background:var(--wood2);border:2px solid rgba(0,0,0,.45);border-radius:4px 4px 12px 12px;padding:10px 14px 7px}
+footer nav a{background:var(--wood2);border:2px solid rgba(0,0,0,.45);border-radius:4px 4px 12px 12px;padding:10px 14px 7px;display:inline-flex;align-items:center;min-height:44px}
 footer nav a:nth-child(odd){transform:rotate(-1.5deg)}
 footer nav a:nth-child(even){transform:rotate(1.5deg)}
 
 @media(max-width:900px){
-  .logo{margin-bottom:-18px}
-  .nav nav a{padding:12px 10px 7px;font-size:13.5px}
-  .hero .wrap{padding-top:64px}
-  .stage{min-height:0;display:flex;flex-direction:column;align-items:center;padding-bottom:44px}
-  .tabletop{height:240px;bottom:auto;top:120px;width:118%}
-  .stage .table-scene{position:relative;left:auto;top:auto;transform:none;width:min(520px,100%);margin-top:6px}
-  .seat-cta{position:relative;left:auto;bottom:auto;align-items:center;margin-top:8px}
+  .hero .wrap{padding-top:56px}
+  .stage{min-height:0;display:flex;flex-direction:column;align-items:center;padding-bottom:8px}
+  .tabletop{height:210px;bottom:auto;top:96px;width:100%}
+  .stage .table-scene{position:relative;left:auto;top:auto;transform:none;width:min(480px,100%);margin-top:2px}
+  .seat-cta{position:relative;left:auto;bottom:auto;align-items:center;margin-top:14px;width:100%}
   .seat-cta .btn:nth-child(2){margin-left:0}
-  .stage .board{position:relative;right:auto;bottom:auto;width:min(400px,100%);margin-top:34px}
+  .stage .board{position:relative;right:auto;bottom:auto;width:min(420px,100%);margin-top:36px}
   .lantern{display:none}
   .menu-grid{grid-template-columns:1fr;gap:30px}
   .menu-board{padding:26px 22px;transform:none}
   .fan{grid-template-columns:1fr;gap:20px;max-width:440px;margin-top:30px}
   .fan .playing{min-height:0}
-  .fan .playing:nth-child(1){transform:rotate(-2deg)}
-  .fan .playing:nth-child(2){transform:rotate(1deg)}
-  .fan .playing:nth-child(3){transform:rotate(-1deg)}
-  .offset-grid{grid-template-columns:1fr}
+  .fan .playing:nth-child(1),.fan .playing:nth-child(2),.fan .playing:nth-child(3){transform:none}
+  .offset-grid{grid-template-columns:1fr;margin-bottom:0}
   .offset-grid .card{transform:none!important}
+  .playing:nth-child(1),.playing:nth-child(2),.playing:nth-child(3){transform:none}
+  .road .card{transform:none}
 }
-@media(prefers-reduced-motion:reduce){.logo,.lantern,.flame{animation:none}}
+/* header: logo sign on its own row, nav signs in one wrapped row below */
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;gap:0 10px;padding-top:10px;padding-bottom:12px;min-height:0}
+  .logo{margin:10px auto 14px;font-size:22px;padding:6px 14px 8px 9px}
+  .logo svg{width:34px;height:34px}
+  .nav nav{margin-left:0;width:100%;justify-content:center;gap:6px;flex-wrap:wrap}
+  .nav nav a{margin-top:0;padding:10px 13px;font-size:14.5px;border-radius:10px;transform:none!important}
+  .nav nav a:before{display:none}
+  header{position:static}
+  .hero .wrap{padding-top:40px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 16px}
+  .hero .wrap{padding-left:16px;padding-right:16px}
+  .lede{font-size:17px}
+  .eyebrow{font-size:24px}
+  .seat-cta .btn{width:min(340px,100%)}
+  .board{border-width:8px;padding:18px 16px 20px}
+  .board-inner{padding:16px 14px}
+  .board h3{font-size:30px}
+  .pot-nums b{font-size:44px}
+  .menu-board{border-width:8px;padding:24px 18px}
+  .live-pot-num{font-size:46px}
+  .card{padding:22px 20px}
+  .playing{padding:26px 20px 28px}
+  section{padding:44px 0}
+  .app-hero{padding:40px 0 104px}
+  .chip-row{grid-template-columns:1fr 112px}
+  .copy-row code{min-width:0}
+  .page-head .wrap>h2,.app-hero h2{padding:10px 18px 12px}
+  footer nav a{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
 
 </style>
 </head>
@@ -613,7 +627,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
           <div class="card chalk-ledger" style="margin-top:24px">
             <h3>Play balances</h3>
             <div class="ledger" id="ledger"></div>
-            <div class="row" style="margin-top:16px">
+            <div class="row mt-row">
               <button class="btn cream small" id="btn-reset">Reset simulator</button>
             </div>
             <p class="hint">Each person starts with 10 GNOT. The realm holds contributions until payout or refund, exactly like the contract.</p>
@@ -655,10 +669,10 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
             </div>
           </div>
 
-          <h3 style="margin:28px 0 14px;font-family:var(--display);font-weight:900;font-size:22px">Rounds on the table</h3>
+          <h3 class="subhead" style="margin-top:28px">Rounds on the table</h3>
           <div id="rounds"></div>
 
-          <h3 style="margin:28px 0 14px;font-family:var(--display);font-weight:900;font-size:22px">Chalk tally: event log</h3>
+          <h3 class="subhead" style="margin-top:28px">Chalk tally: event log</h3>
           <div class="log" id="log" aria-live="polite"></div>
         </div>
       </div>
@@ -725,12 +739,12 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
         <tr><th>Item</th><th>Value</th></tr>
         <tr><td>Network</td><td>Onyx testnet, chain <code>onyx-1</code></td></tr>
         <tr><td>Deployed at block height</td><td>1,787,218</td></tr>
-        <tr><td>Deploy transaction</td><td><code style="word-break:break-all">ad6b1abb0860621e0e0029b789ebffdb8abd263ce03f9f07a0dd1f834d603c38</code></td></tr>
+        <tr><td>Deploy transaction</td><td><code>ad6b1abb0860621e0e0029b789ebffdb8abd263ce03f9f07a0dd1f834d603c38</code></td></tr>
         <tr><td>Demo round</td><td>Round 0, "First round on the house", open, 2 of 5 GNOT raised</td></tr>
         <tr><td>Realm balance</td><td>2 GNOT</td></tr>
       </table></div>
 
-      <h3 style="margin-top:44px">Functions</h3>
+      <h3 class="subhead">Functions</h3>
       <div class="table-scroll"><table>
         <tr><th>Function</th><th>What it does</th></tr>
         <tr><td><code>CreateRound(title, target, durationMinutes, payee)</code></td><td>Opens a round and returns its id. Title 1 to 64 safe chars, target at least 1 GNOT and at most 1,000,000 GNOT, duration 0 to 43,200 minutes.</td></tr>
@@ -742,7 +756,7 @@ footer nav a:nth-child(even){transform:rotate(1.5deg)}
         <tr><td><code>Render(path)</code></td><td>gnoweb pages. Empty path lists rounds, <code>round/&lt;id&gt;</code> shows one round in detail.</td></tr>
       </table></div>
 
-      <h3 style="margin-top:44px">Call it with gnokey</h3>
+      <h3 class="subhead">Call it with gnokey</h3>
       <p class="sub" style="margin-bottom:16px">All state-changing calls must come directly from a user account. The realm checks the caller and the send envelope together, following the effective-gno guidance for verifying inbound coin payments.</p>
       <pre><span class="cm"># Open a round: 2 GNOT target, 60 minutes, payee is the barkeep</span>
 gnokey maketx call \
@@ -774,14 +788,14 @@ gnokey maketx call \
         <button class="btn ghost small" data-copy-text="gnokey maketx call -pkgpath gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot -func Contribute -args 0 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443">Copy Contribute command</button>
       </div>
 
-      <h3 style="margin-top:44px">Run it locally</h3>
+      <h3 class="subhead">Run it locally</h3>
       <pre>git clone https://github.com/dogsme/roundpot
 cd roundpot/roundpot
 bash check.sh   <span class="cm"># gofmt-style check plus gno test: 6 unit tests and the filetest</span>
 gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8888</span></pre>
       <p class="hint" style="margin-top:12px">Toolchain: gno v1.8.1 with GNOROOT pointing at the matching source tree. The filetest walks payout, refund, and cancel with exact balance assertions.</p>
 
-      <h3 style="margin-top:44px">Safety notes</h3>
+      <h3 class="subhead">Safety notes</h3>
       <div class="grid2">
         <div class="card"><h3>Titles cannot break the page</h3><p>Titles render into the gnoweb markdown page, so creation rejects anything outside letters, digits, spaces, and a small punctuation set. No markup injection through a round title.</p></div>
         <div class="card"><h3>Balance reads stay cheap</h3><p>The render path reads a single denomination balance, so a stranger sending the realm a new coin type cannot inflate the cost of viewing the page.</p></div>
@@ -858,7 +872,7 @@ gnodev .        <span class="cm"># local devnet and gnoweb on http://127.0.0.1:8
     <div>
       <div class="foot-logo">Round<span>Pot</span></div>
       <div>Chip in for a round. Assurance contracts on Gno.land.</div>
-      <div class="mono" style="margin-top:10px;font-size:12px;word-break:break-all">gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</div>
+      <div class="mono" style="margin-top:10px;font-size:13px;overflow-wrap:anywhere">gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot</div>
     </div>
     <nav aria-label="Footer">
       <a href="#/app">App</a>
